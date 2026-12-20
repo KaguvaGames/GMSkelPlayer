@@ -1,0 +1,249 @@
+{
+  "$GMProject": "v1",
+  "%Name": "GMSkelPlayer",
+  "AudioGroups": [
+    {
+      "$GMAudioGroup": "v1",
+      "%Name": "audiogroup_default",
+      "exportDir": "",
+      "targets": -1,
+      "name": "audiogroup_default",
+      "resourceType": "GMAudioGroup",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "configs": {
+    "children": [],
+    "name": "Default"
+  },
+  "defaultScriptType": 0,
+  "Folders": [
+    {
+      "$GMFolder": "",
+      "%Name": "GMSkelPlayer",
+      "folderPath": "folders/GMSkelPlayer.yy",
+      "name": "GMSkelPlayer",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Demo",
+      "folderPath": "folders/Demo.yy",
+      "name": "Demo",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Objects",
+      "folderPath": "folders/Demo/Objects.yy",
+      "name": "Objects",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Rooms",
+      "folderPath": "folders/Demo/Rooms.yy",
+      "name": "Rooms",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Scripts",
+      "folderPath": "folders/Demo/Scripts.yy",
+      "name": "Scripts",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMFolder": "",
+      "%Name": "Sounds",
+      "folderPath": "folders/Demo/Sounds.yy",
+      "name": "Sounds",
+      "resourceType": "GMFolder",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "ForcedPrefabProjectReferences": [],
+  "IncludedFiles": [
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kip.atlas",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kip.atlas",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kip.golden.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kip.golden.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kip.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kip.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kip.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kip.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "isEcma": false,
+  "LibraryEmitters": [],
+  "MetaData": {
+    "IDEVersion": "2024.14.4.222"
+  },
+  "resources": [
+    {
+      "id": {
+        "name": "SkelPlayer",
+        "path": "scripts/SkelPlayer/SkelPlayer.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "SkelPlayer_draw",
+        "path": "scripts/SkelPlayer_draw/SkelPlayer_draw.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "SkelPlayer_load",
+        "path": "scripts/SkelPlayer_load/SkelPlayer_load.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "SkelPlayer_machine",
+        "path": "scripts/SkelPlayer_machine/SkelPlayer_machine.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "SkelPlayer_pose",
+        "path": "scripts/SkelPlayer_pose/SkelPlayer_pose.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_demo",
+        "path": "scripts/scr_demo/scr_demo.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tests",
+        "path": "scripts/scr_tests/scr_tests.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_tests_player",
+        "path": "scripts/scr_tests_player/scr_tests_player.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_plain",
+        "path": "shaders/shd_plain/shd_plain.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_skelplayer",
+        "path": "shaders/shd_skelplayer/shd_skelplayer.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_hit",
+        "path": "sounds/snd_hit/snd_hit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_jump",
+        "path": "sounds/snd_jump/snd_jump.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_shot",
+        "path": "sounds/snd_shot/snd_shot.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "snd_step",
+        "path": "sounds/snd_step/snd_step.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_app",
+        "path": "objects/obj_app/obj_app.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "obj_marker",
+        "path": "objects/obj_marker/obj_marker.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "rm_main",
+        "path": "rooms/rm_main/rm_main.yy"
+      }
+    }
+  ],
+  "RoomOrderNodes": [
+    {
+      "roomId": {
+        "name": "rm_main",
+        "path": "rooms/rm_main/rm_main.yy"
+      }
+    }
+  ],
+  "templateType": "game",
+  "TextureGroups": [
+    {
+      "$GMTextureGroup": "",
+      "%Name": "Default",
+      "autocrop": true,
+      "border": 2,
+      "compressFormat": "bz2",
+      "customOptions": "",
+      "directory": "",
+      "groupParent": null,
+      "isScaled": true,
+      "loadType": "default",
+      "mipsToGenerate": 0,
+      "targets": -1,
+      "name": "Default",
+      "resourceType": "GMTextureGroup",
+      "resourceVersion": "2.0"
+    }
+  ],
+  "name": "GMSkelPlayer",
+  "resourceType": "GMProject",
+  "resourceVersion": "2.0"
+}

@@ -1,0 +1,109 @@
+kip.png
+size: 512, 512
+filter: Linear, Linear
+blaster
+bounds: 236, 184, 70, 44
+collar
+bounds: 188, 348, 56, 26
+explorer/arm_b
+bounds: 296, 318, 60, 27
+explorer/arm_f
+bounds: 358, 318, 60, 27
+explorer/foot_b
+bounds: 377, 287, 48, 28
+explorer/foot_f
+bounds: 427, 287, 48, 28
+explorer/fore_b
+bounds: 302, 348, 55, 25
+explorer/fore_f
+bounds: 359, 348, 55, 25
+explorer/shin_b
+bounds: 407, 252, 73, 29
+explorer/shin_f
+bounds: 2, 287, 73, 29
+explorer/thigh_b
+bounds: 378, 184, 79, 33
+explorer/thigh_f
+bounds: 2, 252, 79, 33
+explorer/torso
+bounds: 230, 2, 66, 92
+eye
+bounds: 308, 184, 26, 34
+eye_shut
+bounds: 327, 377, 28, 14
+flash1
+bounds: 124, 108, 72, 72
+flash2
+bounds: 198, 108, 72, 72
+flash3
+bounds: 272, 108, 72, 72
+hair
+bounds: 346, 108, 112, 66
+hair_flat
+bounds: 2, 184, 112, 66
+hand_b
+bounds: 246, 348, 26, 26
+hand_f
+bounds: 274, 348, 26, 26
+hat/explorer
+bounds: 116, 184, 118, 62
+hat/knight
+bounds: 112, 2, 116, 96
+hat/pajama
+bounds: 2, 108, 120, 74
+head
+bounds: 2, 2, 108, 104
+knight/arm_b
+bounds: 420, 318, 60, 27
+knight/arm_f
+bounds: 2, 348, 60, 27
+knight/foot_b
+bounds: 2, 318, 48, 28
+knight/foot_f
+bounds: 52, 318, 48, 28
+knight/fore_b
+bounds: 416, 348, 55, 25
+knight/fore_f
+bounds: 2, 377, 55, 25
+knight/shin_b
+bounds: 77, 287, 73, 29
+knight/shin_f
+bounds: 152, 287, 73, 29
+knight/thigh_b
+bounds: 83, 252, 79, 33
+knight/thigh_f
+bounds: 164, 252, 79, 33
+knight/torso
+bounds: 298, 2, 66, 92
+mouth
+bounds: 291, 377, 34, 20
+pajama/arm_b
+bounds: 64, 348, 60, 27
+pajama/arm_f
+bounds: 126, 348, 60, 27
+pajama/foot_b
+bounds: 102, 318, 48, 28
+pajama/foot_f
+bounds: 152, 318, 48, 28
+pajama/fore_b
+bounds: 59, 377, 55, 25
+pajama/fore_f
+bounds: 116, 377, 55, 25
+pajama/shin_b
+bounds: 227, 287, 73, 29
+pajama/shin_f
+bounds: 302, 287, 73, 29
+pajama/thigh_b
+bounds: 245, 252, 79, 33
+pajama/thigh_f
+bounds: 326, 252, 79, 33
+pajama/torso
+bounds: 366, 2, 66, 92
+pupil
+bounds: 271, 377, 18, 22
+scarf
+bounds: 202, 318, 92, 28
+shadow
+bounds: 173, 377, 96, 24
+tuft
+bounds: 336, 184, 40, 34

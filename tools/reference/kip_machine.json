@@ -1,0 +1,2 @@
+{"name": "hero", "dt": 0.03333333333333333, "count": 150, "script": [[8, "set", "speed", 1], [30, "set", "speed", 1.6], [36, "set", "aim", true], [44, "fire", "shoot"], [48, "fire", "shoot"], [60, "fire", "jump"],
+ [75, "set", "speed", 0], [92, "set", "aim", false], [100, "fire", "wave"], [112, "set", "speed", 2], [130, "set", "speed", 0], [134, "set", "speed", 1.2], [142, "setState", "body", "stand", 0.1]]}
