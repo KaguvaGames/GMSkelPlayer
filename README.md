@@ -128,6 +128,11 @@ All live characters on one texture page go out in one draw call. A recorded one 
 - **Range**: a state machine drives Kip. Run, jump, aim and shoot; shots start at the blaster, and hit areas tell the head from the body.
 - **Crowd**: 1 to 500 characters, live or recorded, with the frames per second.
 
+## Support
+
+GMSkelPlayer is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 Free, also in games you sell, with one line in the credits: *Uses GMSkelPlayer by Kaguva Games*. See [LICENSE](LICENSE).
