@@ -1,6 +1,6 @@
 # From SSH: runs run_windows.ps1 as a one-time scheduled task in the logged-in desktop session (a game started
 # straight from SSH runs in session 0 and cannot open a window) and prints its transcript. -Web runs tools\web\run_web.ps1 instead.
-param([string]$Work = 'C:\lxt\gmskelplayer\win', [string]$TaskName = 'lxt_skelplayer', [int]$Seconds = 240, [string]$Project = '', [string]$Name = 'GMSkelPlayer', [string]$Run = 'autotest', [switch]$YYC, [switch]$Web)
+param([string]$Work = "$env:TEMP\GMSkelPlayer\win", [string]$TaskName = 'GMSkelPlayer_test', [int]$Seconds = 240, [string]$Project = '', [string]$Name = 'GMSkelPlayer', [string]$Run = 'autotest', [switch]$YYC, [switch]$Web)
 $script = Join-Path $PSScriptRoot $(if ($Web) { '..\web\run_web.ps1' } else { 'run_windows.ps1' })
 New-Item -ItemType Directory -Force $Work | Out-Null
 $log = "$Work\task.log"; $done = "$Work\task.done"; $cmd = "$Work\task.cmd"; $wrap = "$Work\task_wrap.ps1"

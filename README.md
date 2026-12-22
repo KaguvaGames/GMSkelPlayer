@@ -95,10 +95,12 @@ Rigby2D's official runtime gives. It also tries 40 damaged files (12 in the brow
 | HTML5 | 3196 passed, 0 failed | Microsoft Edge |
 | iOS | 3274 passed, 0 failed | simulator |
 | Android | 3274 passed, 0 failed | emulator, Android 15 |
+| iOS | 3274 passed, 0 failed | real iPhone 13 (22 December 2026) |
+| Android | 3274 passed, 0 failed | real Pixel 9, Android 17 (22 December 2026) |
 
 Bone and corner positions match the official runtime to the 5 decimals its reference values are stored with. The browser runs fewer checks, as some read and write files in ways a browser can't.
 
-**Not tried:** a real phone or tablet, the demo pages on Android (only the self-test ran there), Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
+**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on Android and the iPhone (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
 
 ## Speed
 

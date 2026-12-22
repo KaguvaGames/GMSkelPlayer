@@ -1,8 +1,8 @@
 # Build GMSkelPlayer's demo for HTML5 with Igor and run its autotest in headless Edge, unattended (Windows).
-#   powershell -ExecutionPolicy Bypass -File tools\web\run_web.ps1 [-Work C:\lxt\gmskelplayer\web] [-Project <folder of GMSkelPlayer.yyp>] [-NoBuild] [-Run autotest+speed]
+#   powershell -ExecutionPolicy Bypass -File tools\web\run_web.ps1 [-Work <folder>] [-Project <folder of GMSkelPlayer.yyp>] [-NoBuild] [-Run autotest+speed]
 # The log and the pictures come back to <Work>\out: skelplayer_log.txt (RESULT= last).
 param(
-    [string]$Work = 'C:\lxt\gmskelplayer\web',
+    [string]$Work = "$env:TEMP\GMSkelPlayer\web",
     [string]$Project = '',
     [int]$Seconds = 240,
     [string]$Run = 'autotest',
