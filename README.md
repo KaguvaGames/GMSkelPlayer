@@ -18,6 +18,20 @@ skelplayer_update(hero);
 skelplayer_draw(hero);
 ```
 
+## When to use it
+
+**A good choice for:**
+
+- Characters made in the free Rigby2D editor, played with their bones, skins, physics and state machines.
+- Characters that change clothes, aim at the mouse or react to hits on the head or body.
+- Crowds of the same character: 500 recorded ones took 5 ms a frame on our Windows PC.
+
+**Better with something else:**
+
+- Characters made in Spine: GameMaker opens Spine files itself, with no extension.
+- Small characters with a few frames: normal sprites are much lighter, as 10 live skeletons took 15.8 ms a frame on our Windows PC.
+- Cut-out characters made in SpriteLoop: GMSpriteLoop plays those files.
+
 ## Quick start
 
 1. Copy the scripts `SkelPlayer`, `SkelPlayer_load`, `SkelPlayer_pose`, `SkelPlayer_machine` and `SkelPlayer_draw` and the shader `shd_skelplayer` from
