@@ -146,10 +146,10 @@ All live characters on one texture page go out in one draw call. A recorded one 
 
 ## Support
 
-GMSkelPlayer is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+GMSkelPlayer is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva
 on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
 
 ## Licence
 
-Free, also in games you sell, with one line in the credits: *Uses GMSkelPlayer by Kaguva Games*. See [LICENSE](LICENSE).
+Free, also in games you sell, with one line in the credits: *Uses GMSkelPlayer by Kaguva*. See [LICENSE](LICENSE).
 The maths follows the source of the Rigby2D runtime (MIT or Apache-2.0): see [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt), which goes with your game too.
