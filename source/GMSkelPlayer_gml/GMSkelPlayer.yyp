@@ -71,6 +71,42 @@
   "IncludedFiles": [
     {
       "$GMIncludedFile": "",
+      "%Name": "boat.atlas",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "boat.atlas",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "boat.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "boat.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "boat.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "boat.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "boat_n.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "boat_n.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "kip.atlas",
       "CopyToMask": -1,
       "filePath": "datafiles",
@@ -102,6 +138,60 @@
       "CopyToMask": -1,
       "filePath": "datafiles",
       "name": "kip.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kraken.atlas",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kraken.atlas",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kraken.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kraken.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kraken_abyss.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kraken_abyss.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kraken_magma.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kraken_magma.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kraken_n.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kraken_n.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kraken_pearl.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kraken_pearl.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     }
@@ -150,6 +240,12 @@
     },
     {
       "id": {
+        "name": "scr_kraken",
+        "path": "scripts/scr_kraken/scr_kraken.yy"
+      }
+    },
+    {
+      "id": {
         "name": "scr_tests",
         "path": "scripts/scr_tests/scr_tests.yy"
       }
@@ -158,6 +254,36 @@
       "id": {
         "name": "scr_tests_player",
         "path": "scripts/scr_tests_player/scr_tests_player.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_blur",
+        "path": "shaders/shd_demo_blur/shd_demo_blur.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_lit",
+        "path": "shaders/shd_demo_lit/shd_demo_lit.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_post",
+        "path": "shaders/shd_demo_post/shd_demo_post.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_sea",
+        "path": "shaders/shd_demo_sea/shd_demo_sea.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_sky",
+        "path": "shaders/shd_demo_sky/shd_demo_sky.yy"
       }
     },
     {

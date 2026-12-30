@@ -114,6 +114,9 @@ Rigby2D's official runtime gives. It also tries 40 damaged files (12 in the brow
 
 Bone and corner positions match the official runtime to the 5 decimals its reference values are stored with. The browser runs fewer checks, as some read and write files in ways a browser can't.
 
+After the Kraken page was added, on 29 December 2026, Windows, macOS and Linux passed 853 checks and the browser 775, with 0 failed: all those that don't need Rigby2D's own example files.
+The page itself was played in a browser and filmed on Windows.
+
 **Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on Android and the iPhone (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
 
 ## Speed
@@ -140,6 +143,9 @@ All live characters on one texture page go out in one draw call. A recorded one 
 
 `source/GMSkelPlayer_gml/GMSkelPlayer.yyp`, for GameMaker LTS 2026 / 2024.14. Its character Kip was drawn for this project.
 
+- **Kraken**: a kraken of 153 bones (75 with physics, 1,062 mesh points) comes out of a night sea at Kip's boat. Aim with the mouse and hold to shoot; its arms give way where they are hit. Buttons show the bones, change
+  its skin with a sweep, and make it roar. The kraken, the boat and Kip are characters of GMSkelPlayer; the sky, the sea and the light are five ordinary GameMaker shaders of the demo, given to `skelplayer_draw` with `shader_set`.
+  `tools/character/make_kraken.py` draws and rigs the kraken and the boat.
 - **Gallery**: every animation, aiming at the mouse, three outfits and hats that mix, flipping, size, the bones. Each step plays a sound through an event.
 - **Range**: a state machine drives Kip. Run, jump, aim and shoot; shots start at the blaster, and hit areas tell the head from the body.
 - **Crowd**: 1 to 500 characters, live or recorded, with the frames per second.

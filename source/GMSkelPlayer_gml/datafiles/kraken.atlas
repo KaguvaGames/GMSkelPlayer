@@ -1,0 +1,83 @@
+kraken_abyss.png
+size: 1024, 1024
+filter: Linear, Linear
+abyss/arm_a
+bounds: 2, 644, 960, 144
+abyss/arm_b
+bounds: 2, 790, 960, 136
+abyss/beak
+bounds: 836, 212, 124, 96
+abyss/beak_low
+bounds: 836, 372, 104, 66
+abyss/eye
+bounds: 836, 102, 124, 108
+abyss/fin
+bounds: 624, 2, 210, 250
+abyss/head
+bounds: 2, 2, 620, 640
+abyss/lid
+bounds: 836, 2, 158, 98
+abyss/lid_low
+bounds: 836, 310, 146, 60
+abyss/maw
+bounds: 624, 254, 210, 160
+abyss/pupil
+bounds: 962, 102, 44, 92
+abyss/shine
+bounds: 962, 196, 30, 24
+
+kraken_magma.png
+size: 1024, 1024
+filter: Linear, Linear
+magma/arm_a
+bounds: 2, 644, 960, 144
+magma/arm_b
+bounds: 2, 790, 960, 136
+magma/beak
+bounds: 836, 212, 124, 96
+magma/beak_low
+bounds: 836, 372, 104, 66
+magma/eye
+bounds: 836, 102, 124, 108
+magma/fin
+bounds: 624, 2, 210, 250
+magma/head
+bounds: 2, 2, 620, 640
+magma/lid
+bounds: 836, 2, 158, 98
+magma/lid_low
+bounds: 836, 310, 146, 60
+magma/maw
+bounds: 624, 254, 210, 160
+magma/pupil
+bounds: 962, 102, 44, 92
+magma/shine
+bounds: 962, 196, 30, 24
+
+kraken_pearl.png
+size: 1024, 1024
+filter: Linear, Linear
+pearl/arm_a
+bounds: 2, 644, 960, 144
+pearl/arm_b
+bounds: 2, 790, 960, 136
+pearl/beak
+bounds: 836, 212, 124, 96
+pearl/beak_low
+bounds: 836, 372, 104, 66
+pearl/eye
+bounds: 836, 102, 124, 108
+pearl/fin
+bounds: 624, 2, 210, 250
+pearl/head
+bounds: 2, 2, 620, 640
+pearl/lid
+bounds: 836, 2, 158, 98
+pearl/lid_low
+bounds: 836, 310, 146, 60
+pearl/maw
+bounds: 624, 254, 210, 160
+pearl/pupil
+bounds: 962, 102, 44, 92
+pearl/shine
+bounds: 962, 196, 30, 24

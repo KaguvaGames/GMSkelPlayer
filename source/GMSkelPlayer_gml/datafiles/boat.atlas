@@ -1,0 +1,13 @@
+boat.png
+size: 1024, 512
+filter: Linear, Linear
+flag
+bounds: 704, 2, 130, 44
+hull
+bounds: 2, 2, 420, 150
+lamp
+bounds: 836, 2, 44, 66
+mast
+bounds: 676, 2, 26, 340
+sail
+bounds: 424, 2, 250, 240

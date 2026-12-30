@@ -582,24 +582,24 @@ function test_freeing(unused) {
 /// Goes through the demo by itself and saves a picture of each page.
 function test_demo_shots() {
     static frame = 0;
-    var d = global.demo, plan = ["Gallery", "Range", "Crowd", "Crowd"], page = min(3, frame div 90), f = frame mod 90;
+    var d = global.demo, plan = ["Kraken", "Gallery", "Range", "Crowd", "Crowd"], page = min(4, frame div 90), f = frame mod 90;
     demo_screen();
     d.page = plan[page];
     d.mx = d.w * 0.5;
     d.my = d.h * 0.42;
     d.pressed = false;
-    d.held = page == 1 && f > 40;
-    if (page == 0 && f == 20 && d.gallery != undefined) {
+    d.held = page == 2 && f > 40;
+    if (page == 1 && f == 20 && d.gallery != undefined) {
         d.gallery.aim = true;
         skelplayer_play(d.gallery.ch, "walk");
         skelplayer_play(d.gallery.ch, "aim", true, 0.2, 1);
     }
-    if (page == 3 && d.crowd != undefined) {
+    if (page == 4 && d.crowd != undefined) {
         d.crowd.mode = "recorded";
         d.crowd.count = 500;
     }
     demo_draw();
-    global.shot = f == 80 && frame < 360 ? page + 1 : 0;
+    global.shot = f == 80 && frame < 450 ? page + 1 : 0;
     frame++;
-    if (frame >= 365 && os_browser == browser_not_a_browser) game_end();
+    if (frame >= 455 && os_browser == browser_not_a_browser) game_end();
 }

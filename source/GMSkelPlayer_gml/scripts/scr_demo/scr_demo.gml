@@ -46,8 +46,8 @@ function demo_ground(yy) {
 }
 
 function demo_begin() {
-    global.demo = { w: 1280, h: 720, mx: 0, my: 0, pressed: false, held: false, buttons: [], used: 0, page: "Gallery", sk: undefined, message: "", sound_on: false, time: 0,
-        gallery: undefined, game: undefined, crowd: undefined };
+    global.demo = { w: 1280, h: 720, mx: 0, my: 0, pressed: false, held: false, buttons: [], used: 0, page: "Kraken", sk: undefined, message: "", sound_on: false, time: 0,
+        kraken: undefined, gallery: undefined, game: undefined, crowd: undefined };
     var d = global.demo;
     d.sk = skelplayer_load("kip.json");
     if (d.sk == undefined) d.message = skelplayer_get_error();
@@ -62,6 +62,8 @@ function demo_screen() {
         if (w != window_get_width() || h != window_get_height()) window_set_size(w, h);
     }
     if (w < 1 || h < 1) return;
+    // the GUI is fitted to the application surface's shape, so that has to follow the window
+    if (surface_exists(application_surface) && (surface_get_width(application_surface) != w || surface_get_height(application_surface) != h)) surface_resize(application_surface, w, h);
     if (w >= h) {
         d.h = 720;
         d.w = round(720 * w / h);
@@ -96,14 +98,15 @@ function demo_draw() {
         return;
     }
     switch (d.page) {
+        case "Kraken": demo_kraken(dt); break;
         case "Gallery": demo_gallery(dt); break;
         case "Range": demo_range(dt); break;
         case "Crowd": demo_crowd(dt); break;
     }
-    var pages = ["Gallery", "Range", "Crowd"], w = min(130, (d.w - 130) / 3), k;
+    var pages = ["Kraken", "Gallery", "Range", "Crowd"], w = min(130, (d.w - 130) / 4), k;
     var list = d.buttons;
-    for (k = 0; k < 3; k++) if (demo_button(10 + k * w, 10, w - 6, 44, pages[k], d.page == pages[k])) d.page = pages[k];
-    demo_text(d.w - 12, 32, string(round(fps)) + " fps", DEMO_INK, 1.25, fa_right);
+    for (k = 0; k < 4; k++) if (demo_button(10 + k * w, 10, w - 6, 44, pages[k], d.page == pages[k])) d.page = pages[k];
+    demo_text(d.w - 12, 32, string(round(fps)) + " fps", d.page == "Kraken" ? c_white : DEMO_INK, 1.25, fa_right);
 }
 
 // ---- gallery --------------------------------------------------------------------------------------
