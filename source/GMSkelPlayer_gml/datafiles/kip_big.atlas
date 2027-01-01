@@ -1,0 +1,109 @@
+kip_big.png
+size: 1024, 1024
+filter: Linear, Linear
+blaster
+bounds: 466, 362, 140, 88
+collar
+bounds: 368, 682, 112, 52
+explorer/arm_b
+bounds: 580, 624, 120, 54
+explorer/arm_f
+bounds: 702, 624, 120, 54
+explorer/foot_b
+bounds: 742, 564, 96, 56
+explorer/foot_f
+bounds: 840, 564, 96, 56
+explorer/fore_b
+bounds: 590, 682, 110, 50
+explorer/fore_f
+bounds: 702, 682, 110, 50
+explorer/shin_b
+bounds: 802, 496, 146, 58
+explorer/shin_f
+bounds: 2, 564, 146, 58
+explorer/thigh_b
+bounds: 744, 362, 158, 66
+explorer/thigh_f
+bounds: 2, 496, 158, 66
+explorer/torso
+bounds: 454, 2, 132, 184
+eye
+bounds: 608, 362, 52, 68
+eye_shut
+bounds: 640, 738, 56, 28
+flash1
+bounds: 244, 212, 144, 144
+flash2
+bounds: 390, 212, 144, 144
+flash3
+bounds: 536, 212, 144, 144
+hair
+bounds: 682, 212, 224, 132
+hair_flat
+bounds: 2, 362, 224, 132
+hand_b
+bounds: 482, 682, 52, 52
+hand_f
+bounds: 536, 682, 52, 52
+hat/explorer
+bounds: 228, 362, 236, 124
+hat/knight
+bounds: 220, 2, 232, 192
+hat/pajama
+bounds: 2, 212, 240, 148
+head
+bounds: 2, 2, 216, 208
+knight/arm_b
+bounds: 824, 624, 120, 54
+knight/arm_f
+bounds: 2, 682, 120, 54
+knight/foot_b
+bounds: 2, 624, 96, 56
+knight/foot_f
+bounds: 100, 624, 96, 56
+knight/fore_b
+bounds: 814, 682, 110, 50
+knight/fore_f
+bounds: 2, 738, 110, 50
+knight/shin_b
+bounds: 150, 564, 146, 58
+knight/shin_f
+bounds: 298, 564, 146, 58
+knight/thigh_b
+bounds: 162, 496, 158, 66
+knight/thigh_f
+bounds: 322, 496, 158, 66
+knight/torso
+bounds: 588, 2, 132, 184
+mouth
+bounds: 570, 738, 68, 40
+pajama/arm_b
+bounds: 124, 682, 120, 54
+pajama/arm_f
+bounds: 246, 682, 120, 54
+pajama/foot_b
+bounds: 198, 624, 96, 56
+pajama/foot_f
+bounds: 296, 624, 96, 56
+pajama/fore_b
+bounds: 114, 738, 110, 50
+pajama/fore_f
+bounds: 226, 738, 110, 50
+pajama/shin_b
+bounds: 446, 564, 146, 58
+pajama/shin_f
+bounds: 594, 564, 146, 58
+pajama/thigh_b
+bounds: 482, 496, 158, 66
+pajama/thigh_f
+bounds: 642, 496, 158, 66
+pajama/torso
+bounds: 722, 2, 132, 184
+pupil
+bounds: 532, 738, 36, 44
+scarf
+bounds: 394, 624, 184, 56
+shadow
+bounds: 338, 738, 192, 48
+tuft
+bounds: 662, 362, 80, 68

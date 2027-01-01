@@ -12,8 +12,10 @@ For whoever works on GMSkelPlayer next.
 | `.../SkelPlayer` | the public API, atlas reader, tracks, bones moved by code, hits |
 | `.../SkelPlayer_draw` | vertex buffers, batches, masks, recorded clips |
 | `.../scr_tests`, `scr_tests_player` | the self-test: reference results, then the library itself |
-| `.../scr_demo` | the demo and the speed test |
-| `tools/character` | draws Kip and writes his skeleton, sounds |
+| `.../scr_demo` | the demo's menu, the gallery and the speed test |
+| `.../scr_stage`, `scr_kraken`, `scr_land`, `scr_deep`, `scr_beach` | the demo's scenes, and the stage with light, shadow and glow they share |
+| `.../scr_film` | writes films of the scenes, one picture per 1/60 second: `SKELPLAYER_RUN=film-<name>[-<one picture in N>[-<from s>[-<to s>]]]` |
+| `tools/character` | draws and rigs Kip, the kraken, the boat, the walker and the jellyfish; sounds |
 | `tools/reference` | runs the official JavaScript runtime and writes `*.golden.json` |
 | `tools/gen_project.py` | writes the `.yy` and `.yyp` files from the folders and `project.json` |
 | `tools/gen_api.py` | writes `docs/API.md` from the comments |

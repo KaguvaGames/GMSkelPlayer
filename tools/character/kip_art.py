@@ -1,8 +1,9 @@
 """Kip's pictures, drawn by code. Our own work: no outside art is used."""
-import math
+import math, os
 from PIL import Image, ImageDraw, ImageFilter, ImageChops
 
-S = 4                     # drawn at 4x, then made smaller
+S = 8 if os.environ.get("KIP_BIG") else 4            # drawn at 8x or 4x, then made 4 times smaller
+K = S // 4                # points of a picture for each unit
 INK = (43, 38, 66, 255)   # outline
 LINE = 3.2                # outline width in pixels
 SKIN = (255, 205, 168, 255)
@@ -23,7 +24,7 @@ def canvas(w, h):
 
 def finish(im):
     """Smaller, with the colour of the edge carried into the transparent pixels (no dark halo)."""
-    w, h = im.width // S, im.height // S
+    w, h = im.width * K // S, im.height * K // S
     r, g, b, a = im.split()
     px = Image.merge("RGBA", [ImageChops.multiply(c, a) for c in (r, g, b)] + [a]).resize((w, h), Image.LANCZOS).load()
     out = Image.new("RGBA", (w, h))

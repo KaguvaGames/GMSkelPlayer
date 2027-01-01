@@ -1,4 +1,4 @@
-// The demo of GMSkelPlayer: a gallery, a small shooting range and a crowd. Everything is drawn on the GUI layer, so it fits any screen.
+// The demo of GMSkelPlayer: its frame, the gallery and the speed test. The other pages have scripts of their own. Everything is drawn on the GUI layer, so it fits any screen.
 
 #macro DEMO_INK make_colour_rgb(34, 40, 58)
 #macro DEMO_PAPER make_colour_rgb(247, 243, 232)
@@ -47,10 +47,11 @@ function demo_ground(yy) {
 
 function demo_begin() {
     global.demo = { w: 1280, h: 720, mx: 0, my: 0, pressed: false, held: false, buttons: [], used: 0, page: "Kraken", sk: undefined, message: "", sound_on: false, time: 0,
-        kraken: undefined, gallery: undefined, game: undefined, crowd: undefined };
+        big: undefined, walked: false, kraken: undefined, walker: undefined, deep: undefined, gallery: undefined, game: undefined, crowd: undefined };
     var d = global.demo;
     d.sk = skelplayer_load("kip.json");
-    if (d.sk == undefined) d.message = skelplayer_get_error();
+    d.big = skelplayer_load("kip.json", "kip_big.atlas");          // the same character with pictures of twice the size, for close views
+    if (d.sk == undefined || d.big == undefined) d.message = skelplayer_get_error();
 }
 
 /// The GUI gets the shape of the window: 720 high, or 540 wide when it stands upright.
@@ -89,24 +90,26 @@ function demo_on_button() {
 function demo_draw() {
     var d = global.demo, dt = min(0.1, delta_time / 1000000);
     d.time += dt;
-    if (d.sk == undefined) {
+    if (d.sk == undefined || d.big == undefined) {
         demo_text(20, 40, "The character did not load: " + d.message, c_red);
         return;
     }
-    if (!skelplayer_is_ready(d.sk)) {
+    if (!skelplayer_is_ready(d.sk) || !skelplayer_is_ready(d.big)) {
         demo_text(d.w / 2, d.h / 2, "Loading...", c_white, 2, fa_center);
         return;
     }
     switch (d.page) {
         case "Kraken": demo_kraken(dt); break;
+        case "Walker": demo_walker(dt); break;
+        case "Deep sea": demo_deep(dt); break;
         case "Gallery": demo_gallery(dt); break;
         case "Range": demo_range(dt); break;
         case "Crowd": demo_crowd(dt); break;
     }
-    var pages = ["Kraken", "Gallery", "Range", "Crowd"], w = min(130, (d.w - 130) / 4), k;
+    var pages = ["Kraken", "Walker", "Deep sea", "Range", "Crowd", "Gallery"], w = min(130, (d.w - 84) / 6), k;
     var list = d.buttons;
-    for (k = 0; k < 4; k++) if (demo_button(10 + k * w, 10, w - 6, 44, pages[k], d.page == pages[k])) d.page = pages[k];
-    demo_text(d.w - 12, 32, string(round(fps)) + " fps", d.page == "Kraken" ? c_white : DEMO_INK, 1.25, fa_right);
+    for (k = 0; k < 6; k++) if (demo_button(10 + k * w, 10, w - 6, 44, pages[k], d.page == pages[k])) d.page = pages[k];
+    demo_text(d.w - 12, 32, string(round(fps)) + " fps", d.page != "Gallery" && d.page != "Range" ? c_white : DEMO_INK, 1.25, fa_right);
 }
 
 // ---- gallery --------------------------------------------------------------------------------------
@@ -195,180 +198,6 @@ function demo_gallery_event(ch, e) {
         case "jump": audio_play_sound(snd_jump, 0, false, 0.5); break;
         case "land": audio_play_sound(snd_step, 0, false, 1); break;
         case "shoot": audio_play_sound(snd_shot, 0, false, 0.4); break;
-    }
-}
-
-// ---- range: a state machine, aiming, shots and hit areas ----------------------------------------------
-
-function demo_range(dt) {
-    var d = global.demo, g = d.game, i, k;
-    if (g == undefined) {
-        g = { hero: skelplayer_create(d.sk, 200, 0, ["outfit/knight", "hat/knight"]), others: [], shots: [], x: 200, vx: 0, hits: 0, wait: 0, balloon: demo_balloon(), clothes: 1 };
-        skelplayer_machine_start(g.hero, "hero");
-        skelplayer_machine_set(g.hero, "aim", true);
-        skelplayer_on(g.hero, "event", demo_range_event);
-        skelplayer_attach_sprite(g.hero, "hand_b", g.balloon, 0, 4, 0, 1, 1, 0);
-        for (i = 0; i < 2; i++) {
-            var o = skelplayer_create(d.sk, 0, 0, i ? ["outfit/pajama", "hat/pajama"] : ["outfit/explorer", "hat/explorer"]);
-            skelplayer_play(o, "idle");
-            skelplayer_update(o, i * 0.7);
-            array_push(g.others, o);
-        }
-        d.game = g;
-    }
-    var floor_y = d.h * (d.w > d.h ? 0.8 : 0.68), size = d.w > d.h ? 1 : 0.8, move = 0, hero = g.hero, over = demo_on_button();
-    demo_ground(floor_y - 8);
-
-    // Walking with A and D, the arrow keys or the buttons.
-    d.buttons = [];
-    var by = d.h - 84, bw = min(96, (d.w - 24) / 5);
-    demo_button(12, by, bw, 70, "<");
-    demo_button(12 + bw + 6, by, bw, 70, ">");
-    if (d.held && point_in_rectangle(d.mx, d.my, 12, by, 12 + bw, by + 70)) move = -1;
-    if (d.held && point_in_rectangle(d.mx, d.my, 18 + bw, by, 18 + bw * 2, by + 70)) move = 1;
-    if (keyboard_check(ord("A")) || keyboard_check(vk_left)) move = -1;
-    if (keyboard_check(ord("D")) || keyboard_check(vk_right)) move = 1;
-    if (demo_button(d.w - bw - 12, by, bw, 70, "jump") || keyboard_check_pressed(vk_space)) skelplayer_machine_fire(hero, "jump");
-    if (demo_button(d.w - bw * 2 - 18, by, bw, 70, "clothes")) {
-        g.clothes = (g.clothes + 1) mod 3;
-        var wear = ["explorer", "knight", "pajama"][g.clothes];
-        skelplayer_set_skin(hero, ["outfit/" + wear, "hat/" + wear]);
-    }
-    g.vx += clamp(move * 330 - g.vx, -900 * dt, 900 * dt);
-    g.x = clamp(g.x + g.vx * size * dt, 50, d.w - 50);
-    skelplayer_machine_set(hero, "speed", abs(g.vx) / 165);
-    hero.x = g.x;
-    hero.y = floor_y;
-    hero.yscale = size;
-    // It faces what it aims at.
-    if (!over || move == 0) hero.xscale = d.mx < hero.x ? -size : size;
-    if (!over) skelplayer_bone_set_position(hero, "aim", d.mx, d.my);
-    g.wait -= dt;
-    if (d.held && !over && g.wait <= 0 && d.my > 60) {
-        g.wait = 0.25;
-        skelplayer_machine_fire(hero, "shoot");
-    }
-    skelplayer_update(hero, dt);
-
-    for (i = 0; i < array_length(g.others); i++) {
-        k = g.others[i];
-        k.x = d.w * (i ? 0.88 : 0.6);
-        k.y = floor_y;
-        k.xscale = k.x > hero.x ? -size : size;
-        k.yscale = size;
-        skelplayer_update(k, dt);
-    }
-    for (i = array_length(g.shots) - 1; i >= 0; i--) {
-        var s = g.shots[i], nx = s[0] + s[2] * dt, ny = s[1] + s[3] * dt, gone = nx < -20 || nx > d.w + 20 || ny < -20 || ny > d.h;
-        for (k = 0; k < array_length(g.others) && !gone; k++) if (skelplayer_hit_line(g.others[k], s[0], s[1], nx, ny) != "") {
-            gone = true;
-            g.hits++;
-            skelplayer_play_once(g.others[k], "hurt", 2);
-            audio_play_sound(snd_hit, 0, false, 0.5);
-        }
-        s[0] = nx;
-        s[1] = ny;
-        if (gone) array_delete(g.shots, i, 1);
-    }
-
-    // All three in one batch: they share a picture page.
-    skelplayer_batch_begin();
-    for (i = 0; i < array_length(g.others); i++) skelplayer_batch_add(g.others[i]);
-    skelplayer_batch_add(hero);
-    skelplayer_batch_end();
-    draw_set_colour(c_yellow);
-    for (i = 0; i < array_length(g.shots); i++) draw_circle(g.shots[i][0], g.shots[i][1], 5 * size, false);
-    demo_text(12, 78, "Hold to shoot, A and D to walk, SPACE to jump.  Hits: " + string(g.hits), DEMO_INK, min(1.25, (d.w - 24) / 440));
-    demo_text(12, 104, "State: " + skelplayer_machine_get_state(hero, "body") + " / " + skelplayer_machine_get_state(hero, "arm"), DEMO_INK, 1.1);
-}
-
-function demo_range_event(ch, e) {
-    demo_gallery_event(ch, e);
-    if (e.name != "shoot") return;
-    // The pose is up to date here, so the shot starts where the muzzle is drawn.
-    var p = skelplayer_bone_get_position(ch, "muzzle"), d = global.demo, a = point_direction(p[0], p[1], d.mx, d.my);
-    array_push(d.game.shots, [p[0], p[1], lengthdir_x(1100, a), lengthdir_y(1100, a)]);
-}
-
-/// A balloon drawn by code, to show a sprite of the game in the character's hand.
-function demo_balloon() {
-    var s = surface_create(64, 128);
-    surface_set_target(s);
-    draw_clear_alpha(c_black, 0);
-    gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
-    draw_set_alpha(1);
-    draw_set_colour(DEMO_INK);
-    draw_line_width(32, 60, 32, 127, 2);
-    draw_ellipse(6, 2, 58, 62, false);
-    draw_set_colour(make_colour_rgb(228, 74, 92));
-    draw_ellipse(9, 5, 55, 59, false);
-    draw_set_colour(make_colour_rgb(250, 170, 176));
-    draw_ellipse(17, 12, 29, 28, false);
-    gpu_set_blendmode(bm_normal);
-    surface_reset_target();
-    var r = sprite_create_from_surface(s, 0, 0, 64, 128, false, false, 32, 127);
-    surface_free(s);
-    return r;
-}
-
-// ---- crowd ------------------------------------------------------------------------------------------
-
-function demo_crowd(dt) {
-    var d = global.demo, g = d.crowd, i, c;
-    if (g == undefined) {
-        g = { count: 100, mode: "recorded", list: [], clips: [], calls: 0, t_update: 0, t_draw: 0 };
-        d.crowd = g;
-    }
-    demo_crowd_fill(g);
-    var top = 190, size = clamp(sqrt((d.w * (d.h - top)) / g.count) / 190, 0.2, 1), n = g.count, t0 = get_timer();
-    demo_ground(top - 30);
-    if (g.mode == "live") for (i = 0; i < n; i++) skelplayer_update(g.list[i].ch, dt);
-    var t1 = get_timer();
-    if (g.mode == "live") skelplayer_batch_begin(); else skelplayer_clip_begin();
-    for (i = 0; i < n; i++) {
-        c = g.list[i];
-        c.x += c.speed * size * dt;
-        if (c.x > d.w + 60) c.x = -60;
-        if (c.x > d.w + 70) c.x = random(d.w);
-        var yy = lerp(min(top - 30 + 345 * size, d.h - 20), d.h - 20, n == 1 ? 0.8 : i / (n - 1));   // the hats of the first row stay below the text
-        if (g.mode == "live") {
-            c.ch.x = c.x;
-            c.ch.y = yy;
-            c.ch.xscale = size;
-            c.ch.yscale = size;
-            c.ch.seen_x = c.ch.x;
-            skelplayer_batch_add(c.ch);
-        }
-        else skelplayer_clip_draw(g.clips[c.clip], d.time + c.phase, c.x, yy, size, size);
-    }
-    if (g.mode == "live") g.calls = skelplayer_batch_end();
-    else {
-        skelplayer_clip_end();
-        g.calls = n;
-    }
-    g.t_update = lerp(g.t_update, (t1 - t0) / 1000, 0.1);
-    g.t_draw = lerp(g.t_draw, (get_timer() - t1) / 1000, 0.1);
-    d.buttons = [];
-    var hit = demo_choices(6, 62, d.w - 12, ["1", "10", "100", "500", "live", "recorded"], "");
-    if (hit == "live" || hit == "recorded") g.mode = hit;
-    else if (hit != "") g.count = real(hit);
-    demo_text(12, 62 + d.used + 14, string(g.count) + " characters, " + g.mode + ": posing " + string_format(g.t_update, 1, 1) + " ms, drawing " + string_format(g.t_draw, 1, 1) + " ms, " + string(g.calls) + " draw calls", DEMO_INK, min(1.25, (d.w - 24) / 560));
-}
-
-function demo_crowd_fill(g) {
-    static wear = ["explorer", "knight", "pajama"];
-    var d = global.demo, i, w;
-    if (array_length(g.clips) == 0) for (i = 0; i < 6; i++) {
-        w = wear[i mod 3];
-        array_push(g.clips, skelplayer_clip_create(d.sk, i < 3 ? "walk" : "run", ["outfit/" + w, "hat/" + w], 30));
-    }
-    while (array_length(g.list) < g.count) {
-        i = irandom(5);
-        w = wear[i mod 3];
-        var ch = skelplayer_create(d.sk, 0, 0, ["outfit/" + w, "hat/" + w]), phase = random(2);
-        skelplayer_play(ch, i < 3 ? "walk" : "run");
-        skelplayer_update(ch, phase);
-        array_push(g.list, { ch: ch, clip: i, phase: phase, speed: i < 3 ? 165 : 330, x: random(d.w) });
     }
 }
 

@@ -5,34 +5,20 @@
 #macro KR_SEA 512          // the water line of the kraken
 #macro KR_NEAR 634         // and of the boat
 
-function KrakenScene() constructor
+function KrakenScene() : DemoStage() constructor
 {
-    static uniform = function(_shader, _names)
-    {
-        var _r = { shader: _shader };
-        for (var _i = 0; _i < array_length(_names); _i++) variable_struct_set(_r, _names[_i], shader_get_uniform(_shader, "u_" + _names[_i]));
-        return _r;
-    };
     sk_kraken = skelplayer_load("kraken.json");
     sk_boat = skelplayer_load("boat.json");
     problem = sk_kraken == undefined || sk_boat == undefined ? skelplayer_get_error() : "";
     lean_kraken = sprite_add("kraken_n.png", 1, false, false, 0, 0);
     lean_boat = sprite_add("boat_n.png", 1, false, false, 0, 0);
     ready = false;
+    ashore = false;                     // true on the beach page, which has no boat
     p_sky = uniform(shd_demo_sky, ["time", "moon"]);
-    p_lit = uniform(shd_demo_lit, ["set", "lamp", "flash", "flash_tint", "cut", "sweep"]);
-    p_lit.lean = shader_get_sampler_index(shd_demo_lit, "u_lean");
     p_sea = uniform(shd_demo_sea, ["line", "view", "size", "hit", "under", "under_tint"]);
-    p_blur = uniform(shd_demo_blur, ["step"]);
-    p_post = uniform(shd_demo_post, ["ring", "look"]);
-    p_post.soft = shader_get_sampler_index(shd_demo_post, "u_soft");
-    scene = -1; copy = -1; soft = -1; soft2 = -1;
     skins = ["abyss", "magma", "pearl"];
     lights = [[0.35, 1.0, 0.95], [1.0, 0.55, 0.15], [0.75, 0.45, 1.0]];
     arms = ["back1", "back2", "back3", "far_l", "far_r", "near_l", "near_r", "mid_r", "mid_l"];
-    time = 0; film_time = -1;
-    cam = [640, 360, 1]; view = [1280, 720];
-    swings = {};                        // the bones with physics, for the bone view
 
     static start = function()
     {
@@ -44,7 +30,7 @@ function KrakenScene() constructor
         hull = skelplayer_create(sk_boat, 320, KR_NEAR, "hull");
         skelplayer_play(rig, "sail");
         skelplayer_play(hull, "sail");
-        hero = skelplayer_create(global.demo.sk, 320, KR_NEAR, ["outfit/explorer", "hat/explorer"]);
+        hero = skelplayer_create(global.demo.big, 320, KR_NEAR, ["outfit/explorer", "hat/explorer"]);
         skelplayer_machine_start(hero, "hero");
         skelplayer_machine_set(hero, "aim", true);
         skelplayer_on(hero, "event", method(self, function(_ch, _e) { if (_e.name == "shoot") muzzle(); }));
@@ -158,7 +144,7 @@ function KrakenScene() constructor
         if (abs(boat_y - _y) > 200) boat_y = _y;
         boat_turn += (_lean - boat_turn) * (1 - exp(-_dt * 6));
         var _boats = [rig, hull];
-        for (_i = 0; _i < 2; _i++)
+        for (_i = 0; _i < 2 && !ashore; _i++)
         {
             _s = _boats[_i];
             _s.x = boat_x; _s.y = boat_y; _s.angle = boat_turn + tilt; _s.xscale = 0.86; _s.yscale = 0.86;
@@ -168,7 +154,7 @@ function KrakenScene() constructor
         var _deck = skelplayer_bone_get_position(hull, "deck");
         hero.x = _deck[0]; hero.y = _deck[1]; hero.angle = (boat_turn + tilt) * 0.55; hero.xscale = aim[0] < hero.x ? -0.60 : 0.60; hero.yscale = 0.60;
         skelplayer_bone_set_position(hero, "aim", aim[0], aim[1]);
-        skelplayer_update(hero, _dt);
+        if (!ashore) skelplayer_update(hero, _dt);
         // the kraken looks at the boat, and its arms give way where they were hit
         var _to = [skelplayer_bone_get_position(monster, "eye_l"), skelplayer_bone_get_position(monster, "eye_r")], _eyes = ["look_l", "look_r"];
         for (_i = 0; _i < 2; _i++)
@@ -233,19 +219,10 @@ function KrakenScene() constructor
 
     // ---- drawing
 
-    static quad = function(_x0, _y0, _x1, _y1, _u1 = 1, _v1 = 1)
-    {
-        draw_primitive_begin(pr_trianglestrip);
-        draw_vertex_texture(_x0, _y0, 0, 0);
-        draw_vertex_texture(_x1, _y0, _u1, 0);
-        draw_vertex_texture(_x0, _y1, 0, _v1);
-        draw_vertex_texture(_x1, _y1, _u1, _v1);
-        draw_primitive_end();
-    };
-
     static lit_begin = function(_lean, _haze, _glow, _keep = 0)
     {
         shader_set(shd_demo_lit);
+        light_set();
         var _lamp = skelplayer_bone_get_position(hull, "lamp", 34);
         if (_lean != -1) texture_set_stage(p_lit.lean, sprite_get_texture(_lean, 0));
         shader_set_uniform_f(p_lit.set, _lean == -1 ? 0 : 1, see, _haze, _glow);
@@ -302,41 +279,6 @@ function KrakenScene() constructor
         draw_set_alpha(1);
     };
 
-    /// The bones of a character as light: blue for those that only the animation moves, orange for those with physics.
-    static draw_bones = function(_ch, _only)
-    {
-        var _names = skelplayer_get_bones(_ch.skeleton), _i, _p, _q, _s, _l, _n = array_length(_names), _w;
-        var _key = string(_n), _all = _ch.skeleton.con;
-        if (!variable_struct_exists(swings, _key))
-        {
-            var _list = array_create(_n, false);
-            for (_i = 0; _i < array_length(_all); _i++) if (_all[_i].type == __SKP_CON_PHYSICS) _list[_all[_i].bone] = true;
-            swings[$ _key] = _list;
-        }
-        var _swing = swings[$ _key];
-        gpu_set_blendmode(bm_add);
-        for (_i = 0; _i < _n; _i++)
-        {
-            _l = _ch.skeleton.bone_length[_i];
-            if (_l <= 0) continue;
-            _p = skelplayer_bone_get_position(_ch, _names[_i]);
-            if (_p[0] < sweep[0] || _p[0] > sweep[1] || _p[1] > _only) continue;
-            _q = skelplayer_bone_get_position(_ch, _names[_i], _l);
-            _s = _swing[_i];
-            draw_set_colour(_s ? make_colour_rgb(255, 150, 50) : make_colour_rgb(70, 220, 255));
-            _w = point_distance(_p[0], _p[1], _q[0], _q[1]);
-            var _a = point_direction(_p[0], _p[1], _q[0], _q[1]), _mx = lerp(_p[0], _q[0], 0.18), _my = lerp(_p[1], _q[1], 0.18), _dx = lengthdir_x(min(10, _w * 0.15), _a + 90), _dy = lengthdir_y(min(10, _w * 0.15), _a + 90);
-            draw_set_alpha(0.85 * see);
-            draw_triangle(_p[0], _p[1], _mx + _dx, _my + _dy, _mx - _dx, _my - _dy, false);
-            draw_triangle(_q[0], _q[1], _mx + _dx, _my + _dy, _mx - _dx, _my - _dy, false);
-            draw_set_alpha(see);
-            draw_circle(_p[0], _p[1], 3.8, false);
-        }
-        gpu_set_blendmode(bm_normal);
-        draw_set_alpha(1);
-        draw_set_colour(c_white);
-    };
-
     static draw_monster = function()
     {
         var _glow = 1.05 + 0.35 * sin(time * 2.2) + 0.5 * shake;
@@ -351,19 +293,6 @@ function KrakenScene() constructor
             shader_reset();
             skelplayer_set_skin(monster, skins[skin]);
         }
-    };
-
-    static surfaces = function(_w, _h)
-    {
-        var _q = [[scene, _w, _h], [copy, _w, _h], [soft, _w div 4, _h div 4], [soft2, _w div 4, _h div 4]];
-        for (var _i = 0; _i < 4; _i++)
-        {
-            var _s = _q[_i][0];
-            if (surface_exists(_s) && (surface_get_width(_s) != _q[_i][1] || surface_get_height(_s) != _q[_i][2])) surface_free(_s);
-            if (!surface_exists(_s)) _s = surface_create(max(1, _q[_i][1]), max(1, _q[_i][2]));
-            _q[_i][0] = _s;
-        }
-        scene = _q[0][0]; copy = _q[1][0]; soft = _q[2][0]; soft2 = _q[3][0];
     };
 
     /// Draws the scene on _w by _h units of the GUI, with _k points for each.
@@ -428,26 +357,8 @@ function KrakenScene() constructor
         gpu_set_blendmode(bm_normal);
         matrix_set(matrix_world, _old);
         surface_reset_target();
-        // the bright parts, blurred twice
-        gpu_set_blendenable(false);
-        for (_i = 0; _i < 4; _i++)
-        {
-            surface_set_target(_i mod 2 ? soft : soft2);
-            shader_set(shd_demo_blur);
-            var _r = _i < 2 ? 1.2 : 3.2, _sw = surface_get_width(soft), _sh = surface_get_height(soft);
-            shader_set_uniform_f(p_blur.step, _i mod 2 ? 0 : _r / _sw, _i mod 2 ? _r / _sh : 0, _i == 0 ? 0.66 : 0);
-            draw_surface_stretched(_i == 0 ? scene : (_i mod 2 ? soft2 : soft), 0, 0, _sw, _sh);
-            shader_reset();
-            surface_reset_target();
-        }
-        shader_set(shd_demo_post);
-        texture_set_stage(p_post.soft, surface_get_texture(soft));
         var _cx = (770 - cam[0]) * cam[2] / view[0] + 0.5, _cy = (KR_SEA - 90 - cam[1]) * cam[2] / view[1] + 0.5;
-        shader_set_uniform_f(p_post.ring, _cx, _cy, max(0, ring), ring > 0 ? max(0, 1 - ring / 1.5) : 0);
-        shader_set_uniform_f(p_post.look, _w / _h, 0.40, 0.50, 1);
-        draw_surface_stretched(scene, 0, 0, _w, _h);
-        shader_reset();
-        gpu_set_blendenable(true);
+        finish(_w, _h, [_cx, _cy, max(0, ring), ring > 0 ? max(0, 1 - ring / 1.5) : 0]);
         gpu_set_texfilter(_filter);
     };
 
@@ -470,8 +381,7 @@ function KrakenScene() constructor
 
     static free = function()
     {
-        var _q = [scene, copy, soft, soft2];
-        for (var _i = 0; _i < 4; _i++) if (surface_exists(_q[_i])) surface_free(_q[_i]);
+        free_surfaces();
         if (sprite_exists(lean_kraken)) sprite_delete(lean_kraken);
         if (sprite_exists(lean_boat)) sprite_delete(lean_boat);
         skelplayer_free(sk_kraken);
@@ -513,7 +423,7 @@ function kraken_film_draw(_quick)
     static _out = -1;
     if (_s == undefined) _s = new KrakenScene();
     if (_s.problem != "") { show_debug_message("ERROR in the film: " + _s.problem); game_end(); return; }
-    if (!skelplayer_is_ready(global.demo.sk) || !skelplayer_is_ready(_s.sk_kraken) || !skelplayer_is_ready(_s.sk_boat)) return;
+    if (!skelplayer_is_ready(global.demo.big) || !skelplayer_is_ready(_s.sk_kraken) || !skelplayer_is_ready(_s.sk_boat)) return;
     if (_f >= 720) { game_end(); return; }
     repeat (_quick ? 10 : 1)
     {

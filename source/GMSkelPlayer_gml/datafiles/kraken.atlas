@@ -1,83 +1,83 @@
 kraken_abyss.png
-size: 1024, 1024
+size: 2048, 2048
 filter: Linear, Linear
 abyss/arm_a
-bounds: 2, 644, 960, 144
+bounds: 4, 1288, 1920, 288
 abyss/arm_b
-bounds: 2, 790, 960, 136
+bounds: 4, 1580, 1920, 272
 abyss/beak
-bounds: 836, 212, 124, 96
+bounds: 1672, 424, 248, 192
 abyss/beak_low
-bounds: 836, 372, 104, 66
+bounds: 1672, 744, 208, 132
 abyss/eye
-bounds: 836, 102, 124, 108
+bounds: 1672, 204, 248, 216
 abyss/fin
-bounds: 624, 2, 210, 250
+bounds: 1248, 4, 420, 500
 abyss/head
-bounds: 2, 2, 620, 640
+bounds: 4, 4, 1240, 1280
 abyss/lid
-bounds: 836, 2, 158, 98
+bounds: 1672, 4, 316, 196
 abyss/lid_low
-bounds: 836, 310, 146, 60
+bounds: 1672, 620, 292, 120
 abyss/maw
-bounds: 624, 254, 210, 160
+bounds: 1248, 508, 420, 320
 abyss/pupil
-bounds: 962, 102, 44, 92
+bounds: 1924, 204, 88, 184
 abyss/shine
-bounds: 962, 196, 30, 24
+bounds: 1924, 392, 60, 48
 
 kraken_magma.png
-size: 1024, 1024
+size: 2048, 2048
 filter: Linear, Linear
 magma/arm_a
-bounds: 2, 644, 960, 144
+bounds: 4, 1288, 1920, 288
 magma/arm_b
-bounds: 2, 790, 960, 136
+bounds: 4, 1580, 1920, 272
 magma/beak
-bounds: 836, 212, 124, 96
+bounds: 1672, 424, 248, 192
 magma/beak_low
-bounds: 836, 372, 104, 66
+bounds: 1672, 744, 208, 132
 magma/eye
-bounds: 836, 102, 124, 108
+bounds: 1672, 204, 248, 216
 magma/fin
-bounds: 624, 2, 210, 250
+bounds: 1248, 4, 420, 500
 magma/head
-bounds: 2, 2, 620, 640
+bounds: 4, 4, 1240, 1280
 magma/lid
-bounds: 836, 2, 158, 98
+bounds: 1672, 4, 316, 196
 magma/lid_low
-bounds: 836, 310, 146, 60
+bounds: 1672, 620, 292, 120
 magma/maw
-bounds: 624, 254, 210, 160
+bounds: 1248, 508, 420, 320
 magma/pupil
-bounds: 962, 102, 44, 92
+bounds: 1924, 204, 88, 184
 magma/shine
-bounds: 962, 196, 30, 24
+bounds: 1924, 392, 60, 48
 
 kraken_pearl.png
-size: 1024, 1024
+size: 2048, 2048
 filter: Linear, Linear
 pearl/arm_a
-bounds: 2, 644, 960, 144
+bounds: 4, 1288, 1920, 288
 pearl/arm_b
-bounds: 2, 790, 960, 136
+bounds: 4, 1580, 1920, 272
 pearl/beak
-bounds: 836, 212, 124, 96
+bounds: 1672, 424, 248, 192
 pearl/beak_low
-bounds: 836, 372, 104, 66
+bounds: 1672, 744, 208, 132
 pearl/eye
-bounds: 836, 102, 124, 108
+bounds: 1672, 204, 248, 216
 pearl/fin
-bounds: 624, 2, 210, 250
+bounds: 1248, 4, 420, 500
 pearl/head
-bounds: 2, 2, 620, 640
+bounds: 4, 4, 1240, 1280
 pearl/lid
-bounds: 836, 2, 158, 98
+bounds: 1672, 4, 316, 196
 pearl/lid_low
-bounds: 836, 310, 146, 60
+bounds: 1672, 620, 292, 120
 pearl/maw
-bounds: 624, 254, 210, 160
+bounds: 1248, 508, 420, 320
 pearl/pupil
-bounds: 962, 102, 44, 92
+bounds: 1924, 204, 88, 184
 pearl/shine
-bounds: 962, 196, 30, 24
+bounds: 1924, 392, 60, 48

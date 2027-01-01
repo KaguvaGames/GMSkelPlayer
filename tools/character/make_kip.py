@@ -1,10 +1,11 @@
 """Writes Kip, the demo character: kip.json (format 4.2), kip.atlas, kip.png and the loose pictures.
 
 Usage: python make_kip.py <output folder>
+With KIP_BIG=1 in the environment it writes only kip_big.atlas and kip_big.png: the same pictures at twice the size, for kip.json.
 """
 import json, math, os, sys
 from PIL import Image
-from kip_art import ARM, FORE, INK, OUTFITS, SHIN, THIGH, TORSO_H, TORSO_W, build
+from kip_art import ARM, FORE, INK, OUTFITS, K, SHIN, THIGH, TORSO_H, TORSO_W, build
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
 PARTS = build()
@@ -12,7 +13,7 @@ HIP, ANKLE = 103, 13
 EASE = (0.42, 0, 0.58, 1)
 
 
-def pack(width=512):
+def pack(width=512 * K):
     """A simple shelf packer. Returns the page and the rectangles."""
     x = y = 2
     shelf = 0
@@ -182,7 +183,7 @@ def mouth_shape(width, opening, smile):
 
 def region(name, **more):
     im, x, y, r = PARTS[name]
-    a = {"x": x, "y": y, "rotation": r, "width": im.width, "height": im.height, **more}
+    a = {"x": x, "y": y, "rotation": r, "width": im.width // K, "height": im.height // K, **more}
     return {k: v for k, v in a.items() if v != 0 or k in ("width", "height")}
 
 
@@ -375,11 +376,14 @@ def skeleton():
 
 page, rects = pack()
 os.makedirs(OUT, exist_ok=True)
-page.save(os.path.join(OUT, "kip.png"), optimize=True)
-with open(os.path.join(OUT, "kip.atlas"), "w", newline="\n") as f:
-    f.write(f"kip.png\nsize: {page.width}, {page.height}\nfilter: Linear, Linear\n")
+NAME = "kip_big" if K > 1 else "kip"
+page.save(os.path.join(OUT, NAME + ".png"), optimize=True)
+with open(os.path.join(OUT, NAME + ".atlas"), "w", newline="\n") as f:
+    f.write(f"{NAME}.png\nsize: {page.width}, {page.height}\nfilter: Linear, Linear\n")
     for n, r in sorted(rects.items()):
         f.write(f"{n}\nbounds: {r[0]}, {r[1]}, {r[2]}, {r[3]}\n")
+if K > 1:
+    sys.exit()
 for n, p in PARTS.items():
     path = os.path.join(OUT, "images", n + ".png")
     os.makedirs(os.path.dirname(path), exist_ok=True)

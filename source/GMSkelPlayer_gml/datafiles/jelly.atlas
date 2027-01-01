@@ -1,0 +1,13 @@
+jelly.png
+size: 2048, 1024
+filter: Linear, Linear
+bell
+bounds: 4, 4, 660, 460
+frill
+bounds: 4, 468, 760, 148
+organs
+bounds: 668, 4, 660, 460
+shine
+bounds: 1332, 4, 660, 460
+thread
+bounds: 768, 468, 1120, 28

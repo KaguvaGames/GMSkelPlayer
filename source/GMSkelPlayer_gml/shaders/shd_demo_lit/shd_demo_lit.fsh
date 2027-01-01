@@ -14,6 +14,11 @@ uniform vec4 u_flash;     // the same, for shots and hits
 uniform vec3 u_flash_tint;
 uniform vec4 u_cut;       // x of a cut, side to keep (0: all), storm light, time
 uniform vec4 u_sweep;     // the bone view shows between x and y
+uniform vec4 u_sun;       // where the light comes from, and its power
+uniform vec3 u_sun_tint;
+uniform vec3 u_fill;      // light from the sky
+uniform vec3 u_bounce;    // light that the sea or the ground throws back
+uniform vec3 u_haze;      // the colour of far away
 
 vec3 light(vec4 lamp, vec3 n, vec3 tint)
 {
@@ -49,19 +54,19 @@ void main()
         n = vec3(s, sqrt(max(0.05, 1.0 - dot(s, s))));
     }
     vec3 skin = t.rgb;
-    vec3 moon = normalize(vec3(-0.55, -0.62, 0.42));
+    vec3 moon = normalize(u_sun.xyz);
     float k = max(0.0, dot(n, moon));
-    vec3 lit = vec3(0.10, 0.17, 0.27) * (1.0 - 0.45 * n.y) + vec3(0.62, 0.86, 0.98) * k * 0.92;
-    lit += vec3(0.30, 0.55, 0.60) * max(0.0, dot(n, vec3(0.62, 0.55, 0.30))) * 0.30;      // light that the sea throws back
+    vec3 lit = u_fill * (1.0 - 0.45 * n.y) + u_sun_tint * k * u_sun.w;
+    lit += u_bounce * max(0.0, dot(n, vec3(-u_sun.x, 0.55, 0.30)));
     lit += light(u_lamp, n, vec3(1.0, 0.62, 0.28)) + light(u_flash, n, u_flash_tint) + vec3(0.8, 0.9, 1.0) * u_cut.z * (0.4 + k);
     vec3 c = skin * lit;
     float wet = pow(max(0.0, dot(n, normalize(moon + vec3(0.0, 0.0, 1.0)))), 26.0);
     vec3 fd = normalize(vec3(u_lamp.xy - v_place, 70.0));
     float warm = pow(max(0.0, dot(n, normalize(fd + vec3(0.0, 0.0, 1.0)))), 22.0) * u_lamp.w / (1.0 + dot(u_lamp.xy - v_place, u_lamp.xy - v_place) / (u_lamp.z * u_lamp.z));
-    if (u_set.x > 0.5) c += vec3(0.75, 0.92, 1.0) * wet * 0.50 + vec3(1.0, 0.7, 0.4) * warm * 0.30;
-    float rim = pow(1.0 - n.z, 3.0) * max(0.0, dot(n.xy, vec2(-0.66, -0.75)));
-    if (u_set.x > 0.5) c += vec3(0.55, 0.85, 1.0) * rim * 0.85;
-    c = mix(c, vec3(0.13, 0.27, 0.36), u_set.z);
+    if (u_set.x > 0.5) c += (u_sun_tint * 0.8 + 0.2) * wet * 0.54 * u_sun.w + vec3(1.0, 0.7, 0.4) * warm * 0.30;
+    float rim = pow(1.0 - n.z, 3.0) * max(0.0, dot(n.xy, normalize(u_sun.xy + vec2(0.0001))));
+    if (u_set.x > 0.5) c += u_sun_tint * rim * 0.90;
+    c = mix(c, u_haze, u_set.z);
     c += skin * lean.b * u_set.w * step(0.5, u_set.x);
     // the bone view: a dark print of the picture under the bones
     float bones = u_set.y * smoothstep(u_sweep.x - 1.0, u_sweep.x + 1.0, v_place.x) * smoothstep(u_sweep.y + 1.0, u_sweep.y - 1.0, v_place.x);

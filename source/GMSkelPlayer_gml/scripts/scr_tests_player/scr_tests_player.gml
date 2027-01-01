@@ -506,7 +506,7 @@ function test_pictures(unused) {
             ch.x += 100;
             ch.alpha = 0.5;
         }
-        if (i == 2) skelplayer_attach_sprite(ch, "hand_b", demo_balloon());
+        if (i == 2) skelplayer_attach_sprite(ch, "hand_b", test_balloon());
         skelplayer_draw(ch);
         if (i == 3) skelplayer_draw_debug(ch);
     }
@@ -582,7 +582,7 @@ function test_freeing(unused) {
 /// Goes through the demo by itself and saves a picture of each page.
 function test_demo_shots() {
     static frame = 0;
-    var d = global.demo, plan = ["Kraken", "Gallery", "Range", "Crowd", "Crowd"], page = min(4, frame div 90), f = frame mod 90;
+    var d = global.demo, plan = ["Kraken", "Gallery", "Range", "Crowd", "Crowd", "Walker", "Deep sea"], n = array_length(plan), page = min(n - 1, frame div 90), f = frame mod 90;
     demo_screen();
     d.page = plan[page];
     d.mx = d.w * 0.5;
@@ -594,12 +594,30 @@ function test_demo_shots() {
         skelplayer_play(d.gallery.ch, "walk");
         skelplayer_play(d.gallery.ch, "aim", true, 0.2, 1);
     }
-    if (page == 4 && d.crowd != undefined) {
-        d.crowd.mode = "recorded";
-        d.crowd.count = 500;
-    }
+    if (page == 4 && d.crowd != undefined) d.crowd.count = 500;
     demo_draw();
-    global.shot = f == 80 && frame < 450 ? page + 1 : 0;
+    global.shot = f == 80 && frame < n * 90 ? page + 1 : 0;
     frame++;
-    if (frame >= 455 && os_browser == browser_not_a_browser) game_end();
+    if (frame >= n * 90 + 5 && os_browser == browser_not_a_browser) game_end();
+}
+
+/// A small balloon for the picture test
+function test_balloon() {
+    var s = surface_create(64, 128);
+    surface_set_target(s);
+    draw_clear_alpha(c_black, 0);
+    gpu_set_blendmode_ext_sepalpha(bm_src_alpha, bm_inv_src_alpha, bm_one, bm_inv_src_alpha);
+    draw_set_alpha(1);
+    draw_set_colour(make_colour_rgb(43, 31, 51));
+    draw_line_width(32, 60, 32, 127, 2);
+    draw_ellipse(6, 2, 58, 62, false);
+    draw_set_colour(make_colour_rgb(228, 74, 92));
+    draw_ellipse(9, 5, 55, 59, false);
+    draw_set_colour(make_colour_rgb(250, 170, 176));
+    draw_ellipse(17, 12, 29, 28, false);
+    gpu_set_blendmode(bm_normal);
+    surface_reset_target();
+    var r = sprite_create_from_surface(s, 0, 0, 64, 128, false, false, 32, 127);
+    surface_free(s);
+    return r;
 }

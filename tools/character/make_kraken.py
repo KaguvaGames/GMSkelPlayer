@@ -9,10 +9,16 @@ from PIL import Image, ImageDraw
 from scipy import ndimage as nd
 
 OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-SS = 2                                        # drawn at twice the size
+SS = 2                                        # points of a picture for each unit of the scene: sharp close up
 INK = np.array([16, 14, 34], float)
 rng = np.random.default_rng(7)
-PARTS = {}                                    # name -> dict of maps, at the final size
+PARTS = {}                                    # name -> dict of maps
+
+
+def units(name):
+    """Height and width of a picture in units."""
+    h, w = PARTS[name]["alpha"].shape
+    return h // SS, w // SS
 
 
 # ---- drawing ------------------------------------------------------------------------------------------------------------------
@@ -74,7 +80,7 @@ def put(name, mask, height, tone, belly, glow=None, line=3.0, edge=None, fixed=N
     n = np.sqrt(gx * gx + gy * gy + 1)
     hollow = np.clip((nd.gaussian_filter(height, 9 * SS / 2) - height) / 9, 0, 1)      # dirt in the folds
     ink = 1 - smooth(line - 0.8, line + 0.8, d if edge is None else edge)
-    small = lambda a: np.asarray(Image.fromarray(a.astype(np.float32)).resize((a.shape[1] // SS, a.shape[0] // SS), Image.BOX))
+    small = lambda a: a.astype(np.float32)
     PARTS[name] = dict(alpha=small(mask), nx=small(-gx / n), ny=small(-gy / n), tone=small(np.clip(tone, 0, 1)), belly=small(np.clip(belly, 0, 1)),
                        shade=small(1 - 0.6 * hollow), ink=small(ink), glow=small(np.zeros_like(mask) if glow is None else np.clip(glow, 0, 1) * (1 - ink)),
                        own_light=fixed is not None and name != "maw", fixed=None if fixed is None else np.stack([small(fixed[..., i]) for i in range(3)], -1))
@@ -350,7 +356,7 @@ def painted(p, skin):
     c = c + (pale - c) * p["belly"][..., None]
     if p["fixed"] is not None:
         c = p["fixed"]
-        if skin == "pearl" and c.shape[:2] == (108, 124): c = c[..., [2, 1, 0]]       # violet eyes
+        if skin == "pearl" and c.shape[:2] == (108 * SS, 124 * SS): c = c[..., [2, 1, 0]]       # violet eyes
     c = c * p["shade"][..., None]
     if p["own_light"] is False: c = c + (lights - c) * smooth(0.12, 0.55, p["glow"])[..., None]
     return np.clip(c + (INK - c) * p["ink"][..., None], 0, 255)
@@ -360,7 +366,7 @@ def pack(names, width):
     """Largest first, each as high up as it fits."""
     rects, bottom = {}, 0
     for n in sorted(names, key=lambda n: (-PARTS[n]["alpha"].size, n)):
-        h, w = PARTS[n]["alpha"].shape
+        h, w = units(n)
         xs = sorted({2} | {r[0] + r[2] + 2 for r in rects.values()})
         ys = sorted({2} | {r[1] + r[3] + 2 for r in rects.values()})
         free = lambda x, y: x + w + 2 <= width and all(x + w + 2 <= r[0] or r[0] + r[2] + 2 <= x or y + h + 2 <= r[1] or r[1] + r[3] + 2 <= y for r in rects.values())
@@ -381,6 +387,7 @@ def spread(page, alpha):
 
 def write_pages(file, names, width, skins):
     rects, height = pack(names, width)
+    rects, width, height = {n: tuple(v * SS for v in r) for n, r in rects.items()}, width * SS, height * SS
     alpha, nrm = np.zeros((height, width)), np.zeros((height, width, 3))
     nrm[..., :2] = 0.5
     pages = {s: np.zeros((height, width, 3)) for s in skins}
@@ -445,12 +452,12 @@ class Rig:
             for i in range(cols):
                 a, b, c, d = at[i, j], at[i + 1, j], at[i + 1, j + 1], at[i, j + 1]
                 tris += [a, b, c, a, c, d]
-        h, w = PARTS[picture]["alpha"].shape
+        h, w = units(picture)
         return dict(type="mesh", uvs=uvs, triangles=tris, vertices=verts, hull=len(edge), width=w, height=h)
 
 
 def region(n, **more):
-    h, w = PARTS[n]["alpha"].shape
+    h, w = units(n)
     return {**more, "width": w, "height": h}
 
 
@@ -527,7 +534,7 @@ def kraken():
     def arm(i):
         name, s, *_, picture = ARMS[i]
         m0 = g.world[g.index[f"{name}_0"]]
-        h, w = PARTS[picture]["alpha"].shape
+        h, w = units(picture)
 
         def place(u, v):
             p = m0 @ np.array([u * w - 10, (v - 0.5) * h, 1])
@@ -687,27 +694,32 @@ def boat():
     return dict(skeleton=dict(hash="", spine="4.2.0", x=-210, y=-110, width=420, height=480, fps=30), bones=g.bones, slots=slots, physics=phys, skins=skins, animations=anim)
 
 
-tentacle("arm_a", LONG, 62, 5)
-tentacle("arm_b", LONG, 58, 9)
-head()
-fin()
-eyes()
-mouth()
-body = [n for n in PARTS]
-boat_parts()
-os.makedirs(OUT, exist_ok=True)
-pages, nrm, alpha = write_pages("kraken", body, 1024, list(SKINS))
-write_pages("boat", [n for n in PARTS if n not in body], 1024, [""])
-for name, data in (("kraken", kraken()), ("boat", boat())):
-    with open(os.path.join(OUT, name + ".json"), "w", newline="\n") as f:
-        json.dump(data, f, separators=(",", ":"))
-    points = sum(len(a["uvs"]) // 2 for s in data["skins"] for t in s["attachments"].values() for a in t.values() if a.get("type") == "mesh")
-    print(name, len(data["bones"]), "bones", len(data["slots"]), "slots", len(data["physics"]), "physics", points, "mesh points", os.path.getsize(os.path.join(OUT, name + ".json")) // 1024, "KB")
-if len(sys.argv) > 2:                         # the three skins, lit from the top left
-    L = np.array([-0.5, -0.6, 0.62])
-    N = np.dstack([nrm[..., 0] * 2 - 1, nrm[..., 1] * 2 - 1])
-    z = np.sqrt(np.clip(1 - (N ** 2).sum(-1), 0, 1))
-    k = np.clip(N[..., 0] * L[0] + N[..., 1] * L[1] + z * L[2], 0, 1)[..., None]
-    lit = [pages[s] * (0.25 + 0.95 * k + 1.2 * nrm[..., 2:]) + 255 * k ** 30 * 0.25 for s in SKINS]
-    a = alpha[..., None]
-    Image.fromarray(np.clip(np.hstack([c * a + 26 * (1 - a) for c in lit]), 0, 255).astype(np.uint8)).save(sys.argv[2])
+def main():
+    tentacle("arm_a", LONG, 62, 5)
+    tentacle("arm_b", LONG, 58, 9)
+    head()
+    fin()
+    eyes()
+    mouth()
+    body = [n for n in PARTS]
+    boat_parts()
+    os.makedirs(OUT, exist_ok=True)
+    pages, nrm, alpha = write_pages("kraken", body, 1024, list(SKINS))
+    write_pages("boat", [n for n in PARTS if n not in body], 1024, [""])
+    for name, data in (("kraken", kraken()), ("boat", boat())):
+        with open(os.path.join(OUT, name + ".json"), "w", newline="\n") as f:
+            json.dump(data, f, separators=(",", ":"))
+        points = sum(len(a["uvs"]) // 2 for s in data["skins"] for t in s["attachments"].values() for a in t.values() if a.get("type") == "mesh")
+        print(name, len(data["bones"]), "bones", len(data["slots"]), "slots", len(data["physics"]), "physics", points, "mesh points", os.path.getsize(os.path.join(OUT, name + ".json")) // 1024, "KB")
+    if len(sys.argv) > 2:                         # the three skins, lit from the top left
+        L = np.array([-0.5, -0.6, 0.62])
+        N = np.dstack([nrm[..., 0] * 2 - 1, nrm[..., 1] * 2 - 1])
+        z = np.sqrt(np.clip(1 - (N ** 2).sum(-1), 0, 1))
+        k = np.clip(N[..., 0] * L[0] + N[..., 1] * L[1] + z * L[2], 0, 1)[..., None]
+        lit = [pages[s] * (0.25 + 0.95 * k + 1.2 * nrm[..., 2:]) + 255 * k ** 30 * 0.25 for s in SKINS]
+        a = alpha[..., None]
+        Image.fromarray(np.clip(np.hstack([c * a + 26 * (1 - a) for c in lit]), 0, 255).astype(np.uint8)).save(sys.argv[2])
+
+
+if __name__ == "__main__":
+    main()

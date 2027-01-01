@@ -1,0 +1,33 @@
+walker.png
+size: 1024, 1024
+filter: Linear, Linear
+aerial
+bounds: 660, 844, 300, 28
+ankle
+bounds: 916, 756, 72, 72
+deck
+bounds: 4, 636, 428, 148
+eye
+bounds: 436, 756, 220, 220
+flag
+bounds: 660, 756, 252, 84
+hip
+bounds: 808, 264, 140, 140
+hull
+bounds: 4, 4, 800, 472
+knee
+bounds: 904, 4, 116, 116
+lantern
+bounds: 904, 124, 88, 128
+lid
+bounds: 4, 788, 184, 100
+paw
+bounds: 728, 480, 232, 100
+pipe
+bounds: 808, 4, 92, 256
+pupil
+bounds: 192, 788, 88, 88
+shin
+bounds: 4, 480, 720, 152
+thigh
+bounds: 436, 636, 512, 116

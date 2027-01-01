@@ -107,6 +107,33 @@
     },
     {
       "$GMIncludedFile": "",
+      "%Name": "jelly.atlas",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "jelly.atlas",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "jelly.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "jelly.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "jelly.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "jelly.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
       "%Name": "kip.atlas",
       "CopyToMask": -1,
       "filePath": "datafiles",
@@ -138,6 +165,24 @@
       "CopyToMask": -1,
       "filePath": "datafiles",
       "name": "kip.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kip_big.atlas",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kip_big.atlas",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "kip_big.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "kip_big.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
     },
@@ -194,6 +239,42 @@
       "name": "kraken_pearl.png",
       "resourceType": "GMIncludedFile",
       "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "walker.atlas",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "walker.atlas",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "walker.json",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "walker.json",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "walker.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "walker.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
+    },
+    {
+      "$GMIncludedFile": "",
+      "%Name": "walker_n.png",
+      "CopyToMask": -1,
+      "filePath": "datafiles",
+      "name": "walker_n.png",
+      "resourceType": "GMIncludedFile",
+      "resourceVersion": "2.0"
     }
   ],
   "isEcma": false,
@@ -234,14 +315,44 @@
     },
     {
       "id": {
+        "name": "scr_beach",
+        "path": "scripts/scr_beach/scr_beach.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_deep",
+        "path": "scripts/scr_deep/scr_deep.yy"
+      }
+    },
+    {
+      "id": {
         "name": "scr_demo",
         "path": "scripts/scr_demo/scr_demo.yy"
       }
     },
     {
       "id": {
+        "name": "scr_film",
+        "path": "scripts/scr_film/scr_film.yy"
+      }
+    },
+    {
+      "id": {
         "name": "scr_kraken",
         "path": "scripts/scr_kraken/scr_kraken.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_land",
+        "path": "scripts/scr_land/scr_land.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "scr_stage",
+        "path": "scripts/scr_stage/scr_stage.yy"
       }
     },
     {
@@ -264,6 +375,24 @@
     },
     {
       "id": {
+        "name": "shd_demo_day",
+        "path": "shaders/shd_demo_day/shd_demo_day.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_deep",
+        "path": "shaders/shd_demo_deep/shd_demo_deep.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_land",
+        "path": "shaders/shd_demo_land/shd_demo_land.yy"
+      }
+    },
+    {
+      "id": {
         "name": "shd_demo_lit",
         "path": "shaders/shd_demo_lit/shd_demo_lit.yy"
       }
@@ -272,6 +401,12 @@
       "id": {
         "name": "shd_demo_post",
         "path": "shaders/shd_demo_post/shd_demo_post.yy"
+      }
+    },
+    {
+      "id": {
+        "name": "shd_demo_sand",
+        "path": "shaders/shd_demo_sand/shd_demo_sand.yy"
       }
     },
     {
