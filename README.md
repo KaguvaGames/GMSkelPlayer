@@ -116,11 +116,15 @@ Bone and corner positions match the official runtime to the 5 decimals its refer
 
 After the Kraken page was added, on 29 December 2026, Windows, macOS and Linux passed 853 checks and the browser 775, with 0 failed: all those that don't need Rigby2D's own example files. With the new Walker, Deep sea, Range and Crowd pages, on 1 January 2027, Windows, macOS and Linux passed the same 853 and the browser the same 775; the phones were not run again.
 
-Then, also on 1 January 2027, the light shader of the demo was changed, because Android refused it and drew the characters without their relief, and 11 checks were added: every shader of the demo compiles. Windows, macOS and the Android emulator passed 864 checks and the browser 786, with 0 failed, and the Kraken page shows right on the emulator. Linux, real phones and iOS were not run again; the code that desktops draw with is the same as before.
+Then, also on 1 January 2027, the light shader of the demo was changed, because the Android emulator refused it and drew the characters without their relief, and 11 checks were added: every shader of the demo compiles. Windows, macOS and the Android emulator passed 864 checks and the browser 786, with 0 failed, and the Kraken page shows right on the emulator. Linux was not run again; the code that desktops draw with is the same as before.
+
+On 2 January 2027 the demo's pages were opened on a real iPhone 13 for the first time, by the test itself and not by hand. Skies and land showed wrong there, as phones count with fewer digits in a shader unless it asks for more; now the demo's shaders ask. The iPhone and macOS passed 864 checks, with 0 failed, and every page shows right.
+
+On phones the demo draws its scenes at 0.6 of the screen's width and height, and the text and buttons at full size. On the iPhone 13 that gives 60 frames a second on the Walker, Range and Crowd pages instead of 36 to 43; Kraken and Gallery run at 60 as well. Deep sea stays at 40, as its time goes to the physics of the bones. Desktops and browsers draw at full size.
 
 The page itself was played in a browser and filmed on Windows.
 
-**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on the iPhone and, except the Kraken on the emulator, on Android (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
+**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on a real Android phone (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
 
 ## Speed
 

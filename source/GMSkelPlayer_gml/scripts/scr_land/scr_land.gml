@@ -307,7 +307,7 @@ function demo_walker(_dt)
     _s.want = _d.walked ? _go * 210 : 150;            // it walks by itself until somebody steers
     _s.update(_dt);
     _s.cam = [_s.place + 20, _s.height - 226, _wide ? 0.86 : 0.58];
-    _s.draw(_d.w, _d.h, window_get_height() / _d.h);
+    _s.draw(_d.w, _d.h, window_get_height() / _d.h * demo_sharp());
     _d.buttons = [];
     demo_button(12, _by, _bw, 46, "<");
     demo_button(18 + _bw, _by, _bw, 46, ">");
@@ -578,7 +578,7 @@ function demo_range(_dt)
     if (_d.held && !_over && _d.my > 60) _s.shoot();
     if (array_length(_s.balloons) < 7 && random(1) < _dt * 1.6) _s.add_balloon(_s.cam[0] + random_range(-560, 760), _s.level + 90, irandom(5), random_range(-120, -60));
     _s.update(_dt, _move);
-    _s.draw(_d.w, _d.h, window_get_height() / _d.h);
+    _s.draw(_d.w, _d.h, window_get_height() / _d.h * demo_sharp());
     _d.buttons = [];
     demo_button(12, _by, _bw, 70, "<");
     demo_button(18 + _bw, _by, _bw, 70, ">");

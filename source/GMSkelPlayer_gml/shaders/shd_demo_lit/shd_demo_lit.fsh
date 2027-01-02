@@ -51,7 +51,7 @@ void main()
         vec2 gv = vec2(py.x * sy.y - py.y * sy.x, py.y * sx.x - py.x * sx.y) / (abs(det) < 0.0000001 ? 1.0 : det);
         vec2 s = normalize(gu + vec2(0.0000001)) * a.x + normalize(gv + vec2(0.0000001)) * a.y;
 #else
-        // Without dFdx: the Android emulator refuses it in GameMaker, with an #extension line and without.
+        // Without dFdx: the iPhone and the Android emulator refuse it in GameMaker, with an #extension line too.
         // v_turn and v_page are mixed between the corners. How far they are from the same products made here tells how the page lies on the
         // screen: tu and tv run along its two sides, gu and gv are what the lines above find
         vec4 c4 = v_turn - vec4(v_uv.x * v_place, v_uv.y * v_place);

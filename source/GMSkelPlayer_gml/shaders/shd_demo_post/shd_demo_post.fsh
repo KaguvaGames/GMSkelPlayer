@@ -1,4 +1,7 @@
 // The last step: the bright parts bleed, the roar bends the picture in a ring, the corners are darker.
+#ifdef GL_ES
+precision highp float; // phones start with half precision, which ends at 65504
+#endif
 varying vec2 v_uv;
 varying vec2 v_place;
 varying vec4 v_colour;

@@ -175,7 +175,7 @@ function demo_deep(_dt)
     _s.cam = [640, 360, _wide ? 1 : 0.72];
     if (_d.my > 60) _s.orb = [(_d.mx - _d.w / 2) / _u / _s.cam[2] + 640, (_d.my - _d.h / 2) / _u / _s.cam[2] + 360];
     _s.update(_dt);
-    _s.draw(_d.w, _d.h, window_get_height() / _d.h);
+    _s.draw(_d.w, _d.h, window_get_height() / _d.h * demo_sharp());
     _d.buttons = [];
     if (demo_button(12, _by, 110, 46, "bones", _s.bone_view) || keyboard_check_pressed(ord("B"))) _s.bone_view = !_s.bone_view;
     demo_text(_d.w - 14, _by + 22, _wide ? "Move the light: they follow. " + string(_s.sk.physics_count) + " bones with physics each" : "Move the light", c_white, 1.25, fa_right);

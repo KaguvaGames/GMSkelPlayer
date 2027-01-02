@@ -1,4 +1,7 @@
 // Deep water: light falls in from above in moving rays, and glowing reefs stand at the bottom.
+#ifdef GL_ES
+precision highp float; // phones start with half precision, which ends at 65504
+#endif
 varying vec2 v_uv;
 varying vec2 v_place;
 varying vec4 v_colour;

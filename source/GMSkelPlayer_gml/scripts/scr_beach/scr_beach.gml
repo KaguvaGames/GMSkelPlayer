@@ -137,7 +137,7 @@ function demo_crowd(_dt)
     _s.cam = [_wide ? 640 : 700, _wide ? 430 : 470, _wide ? 0.90 : 0.80];
     _s.play(_dt, _d.mx, _d.my, false);
     _s.move(_dt);
-    _s.draw(_d.w, _d.h, window_get_height() / _d.h);
+    _s.draw(_d.w, _d.h, window_get_height() / _d.h * demo_sharp());
     _d.buttons = [];
     var _hit = demo_choices(6, 62, _d.w - 12, ["1", "10", "100", "500", "live", "recorded"], _s.live ? "live" : "recorded");
     if (_hit == "live" || _hit == "recorded") _s.live = _hit == "live";

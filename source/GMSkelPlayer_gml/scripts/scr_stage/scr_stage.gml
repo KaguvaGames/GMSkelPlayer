@@ -93,7 +93,7 @@ function DemoStage() constructor
 
     static surfaces = function(_w, _h)
     {
-        var _q = [[scene, _w, _h], [copy, _w, _h], [soft, _w div 4, _h div 4], [soft2, _w div 4, _h div 4]];
+        var _n = 4 * demo_sharp(), _q = [[scene, _w, _h], [copy, _w, _h], [soft, floor(_w / _n), floor(_h / _n)], [soft2, floor(_w / _n), floor(_h / _n)]];
         for (var _i = 0; _i < 4; _i++)
         {
             var _s = _q[_i][0];

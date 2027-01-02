@@ -1,4 +1,7 @@
 // A sky with the sun low, lit clouds, and four rows of land that move slower the farther they are: table mountains or round hills.
+#ifdef GL_ES
+precision highp float; // phones start with half precision, which ends at 65504
+#endif
 varying vec2 v_uv;
 varying vec2 v_place;
 varying vec4 v_colour;
@@ -81,6 +84,18 @@ void main()
     float d = length(s);
     c += u_pal[3] * (0.60 * exp(-max(0.0, d - u_sun.z) / 70.0) + 0.34 * exp(-d / 360.0)) * u_sun.w;
     c = mix(c, vec3(1.0, 0.96, 0.84) * 1.15, smoothstep(u_sun.z + 1.5, u_sun.z - 1.5, d) * min(1.0, u_sun.w));
+#ifdef GL_ES
+    float from = -1.0;
+    // phones: what a row of land hides is not worked out. The picture is the same
+    for (int i = 0; i < 4; i++)
+    {
+        float k = float(i) / 3.0;
+        float x = p.x + u_cam.x * (0.06 + 0.09 * float(i) + 0.05 * k * k) + 900.0 * float(i);
+        float top = u_cam.w + 14.0 + 46.0 * k * k + 10.0 * k - mix(190.0, 120.0, k) * (u_cam.z < 0.5 ? 1.0 : 0.72) * ridge(x, float(i) + 1.0, u_cam.z);
+        if (p.y > top + 1.0) from = float(i);
+    }
+    if (from < 0.0)
+#endif
     for (int i = 0; i < 2; i++)
     {
         float k = float(i);
@@ -99,6 +114,9 @@ void main()
     }
     for (int i = 0; i < 4; i++)
     {
+#ifdef GL_ES
+        if (float(i) < from) continue;
+#endif
         float k = float(i) / 3.0;
         float slow = 0.06 + 0.09 * float(i) + 0.05 * k * k;
         float x = p.x + u_cam.x * slow + 900.0 * float(i);
@@ -106,6 +124,9 @@ void main()
         float foot = u_cam.w + 14.0 + 46.0 * k * k + 10.0 * k;
         float top = foot - tall * ridge(x, float(i) + 1.0, u_cam.z);
         float in_land = smoothstep(top - 0.9, top + 0.9, p.y);
+#ifdef GL_ES
+        if (p.y < top - (u_cam.z > 0.5 ? 60.0 : 1.0)) continue; // no tree is taller
+#endif
         float right = foot - tall * ridge(x + 5.0, float(i) + 1.0, u_cam.z);
         float slope = clamp((top - right) / 5.0 * -sign(u_sun.x - p.x + 0.001), -1.0, 1.0);
         vec3 land = mix(u_pal[4], u_pal[5], k);

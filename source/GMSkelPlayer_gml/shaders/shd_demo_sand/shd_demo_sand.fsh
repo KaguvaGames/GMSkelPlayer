@@ -1,4 +1,7 @@
 // A beach seen from above the water line: ripples that lie in depth, a wet strip by the sea, and the low sun on it.
+#ifdef GL_ES
+precision highp float; // phones start with half precision, which ends at 65504
+#endif
 varying vec2 v_uv;
 varying vec2 v_place;
 varying vec4 v_colour;

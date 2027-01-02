@@ -405,7 +405,7 @@ function demo_kraken(_dt)
     _s.cam = _wide ? [640, 360, 1] : [570, 400, clamp(_d.w / _d.h * 720 / 780, 0.45, 1)];
     var _mx = (_d.mx - _d.w / 2) / _u / _s.cam[2] + _s.cam[0], _my = (_d.my - _d.h / 2) / _u / _s.cam[2] + _s.cam[1];
     _s.play(_dt, _mx, _my, _d.held && !_over && _d.my > 60);
-    _s.draw(_d.w, _d.h, window_get_height() / _d.h);
+    _s.draw(_d.w, _d.h, window_get_height() / _d.h * demo_sharp());
     _d.buttons = [];
     var _bw = min(120, (_d.w - 30) / 4), _by = _d.h - 60, _ty = _wide ? _by + 22 : _by - 30;
     if (demo_button(12, _by, _bw, 46, "bones", _s.bone_view)) _s.bone_view = !_s.bone_view;

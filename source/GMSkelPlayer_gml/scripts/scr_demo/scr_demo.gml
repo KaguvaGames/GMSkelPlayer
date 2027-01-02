@@ -6,6 +6,13 @@
 #macro DEMO_SKY make_colour_rgb(158, 199, 219)
 #macro DEMO_GROUND make_colour_rgb(109, 156, 121)
 
+/// How sharp the scene is drawn: 1 is every point of the screen. Phones have small, fine screens, so they draw fewer points and run
+/// faster. Texts and buttons stay sharp.
+function demo_sharp()
+{
+    return os_browser == browser_not_a_browser && (os_type == os_android || os_type == os_ios) ? 0.6 : 1;
+}
+
 function demo_text(xx, yy, text, colour = DEMO_INK, scale = 1.25, align = fa_left) {
     draw_set_halign(align);
     draw_set_valign(fa_middle);

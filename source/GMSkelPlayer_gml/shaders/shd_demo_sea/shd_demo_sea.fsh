@@ -1,4 +1,7 @@
 // A strip of sea in front of what is already drawn: it mirrors the scene above its line, with foam and the moon on it.
+#ifdef GL_ES
+precision highp float; // phones start with half precision, which ends at 65504
+#endif
 varying vec2 v_uv;
 varying vec2 v_place;
 varying vec4 v_colour;
