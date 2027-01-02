@@ -115,9 +115,12 @@ Rigby2D's official runtime gives. It also tries 40 damaged files (12 in the brow
 Bone and corner positions match the official runtime to the 5 decimals its reference values are stored with. The browser runs fewer checks, as some read and write files in ways a browser can't.
 
 After the Kraken page was added, on 29 December 2026, Windows, macOS and Linux passed 853 checks and the browser 775, with 0 failed: all those that don't need Rigby2D's own example files. With the new Walker, Deep sea, Range and Crowd pages, on 1 January 2027, Windows, macOS and Linux passed the same 853 and the browser the same 775; the phones were not run again.
+
+Then, also on 1 January 2027, the light shader of the demo was changed, because Android refused it and drew the characters without their relief, and 11 checks were added: every shader of the demo compiles. Windows, macOS and the Android emulator passed 864 checks and the browser 786, with 0 failed, and the Kraken page shows right on the emulator. Linux, real phones and iOS were not run again; the code that desktops draw with is the same as before.
+
 The page itself was played in a browser and filmed on Windows.
 
-**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on Android and the iPhone (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
+**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on the iPhone and, except the Kraken on the emulator, on Android (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
 
 ## Speed
 

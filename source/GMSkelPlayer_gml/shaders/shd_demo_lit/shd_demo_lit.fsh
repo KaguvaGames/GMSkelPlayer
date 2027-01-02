@@ -1,11 +1,13 @@
-#ifdef GL_OES_standard_derivatives
-#extension GL_OES_standard_derivatives : enable
+#ifdef GL_ES
+precision highp float;
 #endif
 // A character of GMSkelPlayer with light: a second page says how each point leans and where it glows. The page turns with the bones,
 // so the direction of the picture on the screen is worked out from how the coordinates change from one pixel to the next.
 varying vec2 v_uv;
 varying vec2 v_place;
 varying vec4 v_colour;
+varying vec4 v_turn;
+varying vec3 v_page;
 
 uniform sampler2D u_lean;
 uniform vec4 u_set;       // use the lean page, bone view 0 to 1, haze, glow
@@ -13,7 +15,7 @@ uniform vec4 u_lamp;      // x, y, reach, power
 uniform vec4 u_flash;     // the same, for shots and hits
 uniform vec3 u_flash_tint;
 uniform vec4 u_cut;       // x of a cut, side to keep (0: all), storm light, time
-uniform vec4 u_sweep;     // the bone view shows between x and y
+uniform vec4 u_sweep;     // the bone view shows between x and y; z: width of the page / height
 uniform vec4 u_sun;       // where the light comes from, and its power
 uniform vec3 u_sun_tint;
 uniform vec3 u_fill;      // light from the sky
@@ -38,7 +40,7 @@ void main()
     if (u_set.x > 0.5)
     {
         vec2 a = lean.xy * 2.0 - 1.0;
-#if !defined(GL_ES) || defined(GL_OES_standard_derivatives)
+#ifndef GL_ES
         vec2 px = vec2(dFdx(v_uv.x), dFdy(v_uv.x));
         vec2 py = vec2(dFdx(v_uv.y), dFdy(v_uv.y));
         vec2 sx = vec2(dFdx(v_place.x), dFdy(v_place.x));
@@ -49,7 +51,24 @@ void main()
         vec2 gv = vec2(py.x * sy.y - py.y * sy.x, py.y * sx.x - py.x * sx.y) / (abs(det) < 0.0000001 ? 1.0 : det);
         vec2 s = normalize(gu + vec2(0.0000001)) * a.x + normalize(gv + vec2(0.0000001)) * a.y;
 #else
-        vec2 s = a * 0.5;
+        // Without dFdx: the Android emulator refuses it in GameMaker, with an #extension line and without.
+        // v_turn and v_page are mixed between the corners. How far they are from the same products made here tells how the page lies on the
+        // screen: tu and tv run along its two sides, gu and gv are what the lines above find
+        vec4 c4 = v_turn - vec4(v_uv.x * v_place, v_uv.y * v_place);
+        vec3 c3 = v_page - vec3(v_uv * v_uv, v_uv.x * v_uv.y);
+        vec2 tu = c4.xy * c3.y - c4.zw * c3.z;
+        vec2 tv = c4.zw * c3.x - c4.xy * c3.z;
+        float hand = tu.x * tv.y - tu.y * tv.x < 0.0 ? -1.0 : 1.0;
+        vec2 gu = vec2(tv.y, -tv.x) * hand, gv = vec2(-tu.y, tu.x) * hand;
+        vec2 s = gu / max(length(gu), 1.0e-20) * a.x + gv / max(length(gv), 1.0e-20) * a.y;
+        // that fades to nothing at the edges of a triangle: there, take the page as only turned, or turned and seen from behind
+        c4.xy *= u_sweep.z;
+        vec2 front = vec2(c4.x + c4.w, c4.z - c4.y), back = vec2(c4.x - c4.w, c4.z + c4.y);
+        float side = dot(front, front) >= dot(back, back) ? 1.0 : -1.0;
+        vec2 way = side > 0.0 ? front : back;
+        way /= max(length(way), 0.0000001);
+        float size = max(c3.x + c3.y, 1.0e-12);
+        s = mix(vec2(way.x, -way.y * side) * a.x + vec2(way.y, way.x * side) * a.y, s, smoothstep(0.002, 0.01, (c3.x * c3.y - c3.z * c3.z) / (size * size)));
 #endif
         n = vec3(s, sqrt(max(0.05, 1.0 - dot(s, s))));
     }

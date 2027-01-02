@@ -77,6 +77,7 @@ function test_begin() {
     if (!test_web() && file_exists("skelplayer_log.txt")) file_delete("skelplayer_log.txt");
     test_log("GMSkelPlayer " + SKELPLAYER_VERSION + ", GameMaker " + GM_runtime_version + (test_web() ? ", browser" : ", os " + string(os_type)) + (code_is_compiled() ? ", compiled" : ""));
     var add = function(name, f, arg = undefined) { array_push(global.test.jobs, { name: name, f: f, arg: arg }); };
+    add("shaders", test_shaders);
     add("kip", test_golden, "kip.golden.json");
     if (file_exists("ref/list.json")) {
         var list = test_read_json("ref/list.json");
@@ -94,6 +95,12 @@ function test_begin() {
     add("shapes", test_shapes);
     add("pictures", test_pictures);
     add("freeing", test_freeing);
+}
+
+/// A phone's graphics driver can refuse what a computer's takes: the picture is then wrong without any other error.
+function test_shaders() {
+    var list = [shd_demo_blur, shd_demo_day, shd_demo_deep, shd_demo_land, shd_demo_lit, shd_demo_post, shd_demo_sand, shd_demo_sea, shd_demo_sky, shd_plain, shd_skelplayer];
+    for (var i = 0; i < array_length(list); i++) test_ok(shader_is_compiled(list[i]), "the shader " + string(list[i]) + " compiles");
 }
 
 /// One test in each Draw event.

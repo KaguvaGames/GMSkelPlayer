@@ -43,7 +43,7 @@ function DemoStage() constructor
         shader_set_uniform_f(p_lit.flash, 0, 0, 1, 0);
         shader_set_uniform_f(p_lit.flash_tint, 1, 1, 1);
         shader_set_uniform_f(p_lit.cut, 0, 0, 0, time);
-        shader_set_uniform_f(p_lit.sweep, sweep[0], sweep[1], 0, 0);
+        shader_set_uniform_f(p_lit.sweep, sweep[0], sweep[1], _lean == -1 ? 1 : sprite_get_width(_lean) / sprite_get_height(_lean), 0);
     };
 
     static quad = function(_x0, _y0, _x1, _y1, _u1 = 1, _v1 = 1)

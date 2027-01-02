@@ -230,7 +230,7 @@ function KrakenScene() : DemoStage() constructor
         shader_set_uniform_f(p_lit.flash, flash[0], flash[1], 170, flash[2]);
         shader_set_uniform_f_array(p_lit.flash_tint, flash_tint);
         shader_set_uniform_f(p_lit.cut, cut, _keep, 0, time);
-        shader_set_uniform_f(p_lit.sweep, sweep[0], sweep[1], 0, 0);
+        shader_set_uniform_f(p_lit.sweep, sweep[0], sweep[1], _lean == -1 ? 1 : sprite_get_width(_lean) / sprite_get_height(_lean), 0);
     };
 
     static sea = function(_line, _size, _near, _bottom, _place)
