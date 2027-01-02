@@ -120,11 +120,11 @@ Then, also on 1 January 2027, the light shader of the demo was changed, because 
 
 On 2 January 2027 the demo's pages were opened on a real iPhone 13 for the first time, by the test itself and not by hand. Skies and land showed wrong there, as phones count with fewer digits in a shader unless it asks for more; now the demo's shaders ask. The iPhone and macOS passed 864 checks, with 0 failed, and every page shows right.
 
-On phones the demo draws its scenes at 0.6 of the screen's width and height, and the text and buttons at full size. On the iPhone 13 that gives 60 frames a second on the Walker, Range and Crowd pages instead of 36 to 43; Kraken and Gallery run at 60 as well. Deep sea stays at 40, as its time goes to the physics of the bones. Desktops and browsers draw at full size.
+On phones the demo draws its scenes at 0.6 of the screen's width and height, and the text and buttons at full size. On the iPhone 13 that gives 60 frames a second on the Walker, Range and Crowd pages instead of 36 to 43; Kraken and Gallery run at 60 as well. Deep sea stays at 40, as its time goes to the physics of the bones. The Pixel 9 passed the same 864 checks on that day and shows every page right, at 57 to 60 frames a second; Deep sea runs at 30 there. Desktops and browsers draw at full size.
 
 The page itself was played in a browser and filmed on Windows.
 
-**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, the demo pages on a real Android phone (only the self-test ran there), playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
+**Not tried:** tablets and other phones than the iPhone 13 and Pixel 9, playing by hand on a phone, Safari and Firefox, consoles, compiled builds (YYC), and characters drawn by other people beyond the seven examples.
 
 ## Speed
 
